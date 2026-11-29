@@ -71,7 +71,13 @@ Every card follows the same order:
 Keep the visible text short and put extra detail inside the `<details>` block.
 
 ### N-Queens diagram
-The N-Queens card shows an inline SVG board of one valid 8-queens placement (columns 0, 4, 7, 5, 2, 6, 1, 3 for rows 1 to 8), captioned "Illustration of one valid solution". It uses theme colours, so it works in both themes. If `assets/screenshots/n-queens.webp` is added, that real image replaces the diagram automatically.
+The N-Queens card shows an inline SVG board with glowing queens, captioned "Illustration of valid solutions". The script in `js/main.js` (search for "N-Queens board") moves the queens between four verified 8-queens solutions. Each one has exactly one queen per row, so a queen only glides sideways along its own row, leaves a short cyan trail and the trail fades when it lands. Every resting position is a valid solution.
+
+- **Desktop:** plays while the card is hovered or has keyboard focus, and stops when you leave.
+- **Phones:** two changes when the board scrolls into view (finished within 5 seconds), and tapping the board shows the next arrangement.
+- **Reduced motion:** no movement. With JavaScript off, the first solution is shown.
+
+To change the arrangements, edit `SOLUTIONS` in the script. Each entry lists the column (0 to 7) of the queen in rows 1 to 8, and must be a valid solution. If `assets/screenshots/n-queens.webp` is added, that real image replaces the diagram automatically.
 
 ### Edit project text
 All text is in `index.html`. Each project is one `<article class="card project …">`. Edit the description, the "My contribution" box, the `<details>` "Technical detail" block, the tags and the buttons in place. Rules worth keeping: no accuracy numbers, no project counts, no invented details.

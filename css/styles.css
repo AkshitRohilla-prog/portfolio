@@ -655,6 +655,17 @@ button { font: inherit; color: inherit; }
 .nq-frame { fill: none; stroke: var(--border-strong); stroke-width: 1; }
 .nq-q circle { fill: var(--accent-fill); }
 .nq-q path { fill: var(--on-accent); }
+/* soft glow on the queens, a little brighter when the card is hovered */
+.nq-queens { filter: drop-shadow(0 0 4px rgba(0, 229, 255, .55)); transition: filter var(--t-med) var(--ease); }
+.project:hover .nq-queens, .project:focus-within .nq-queens { filter: drop-shadow(0 0 7px rgba(0, 229, 255, .8)); }
+:root[data-theme="light"] .nq-queens { filter: drop-shadow(0 0 3px rgba(0, 150, 175, .45)); }
+:root[data-theme="light"] .project:hover .nq-queens { filter: drop-shadow(0 0 5px rgba(0, 150, 175, .6)); }
+/* short-lived trail drawn along a queen's row while it glides, then faded out */
+.nq-trail {
+  stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .75;
+  transition: opacity .5s var(--ease);
+}
+.nq-trail.is-fading { opacity: 0; }
 .project__media--figure figcaption { font-size: var(--fs-sm); color: var(--muted); text-align: center; }
 /* Student Community Portal: full-width text card, two columns on wide screens */
 .project--solo { grid-column: 1 / -1; }

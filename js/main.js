@@ -243,6 +243,95 @@
     else window.addEventListener('load', whenIdle, { once: true });
   }
 
+  /* ---------- N-Queens board: queens glide between verified valid solutions ----------
+     One queen per row, so each queen only slides sideways along its own row and leaves a short
+     trail that fades on arrival. Desktop: plays while the card is hovered or focused.
+     Touch: two changes when the board comes into view (done within 5 s), and a tap shows the next.
+     Off with reduced motion. Every resting position is a valid 8-queens solution. */
+  (function () {
+    var board = document.querySelector('.nq-board');
+    if (!board || mqReduce.matches) return;
+    var card = board.closest('.project');
+    var SOLUTIONS = [
+      [0, 4, 7, 5, 2, 6, 1, 3],
+      [2, 4, 1, 7, 0, 6, 3, 5],
+      [5, 2, 0, 7, 3, 1, 6, 4],
+      [3, 6, 4, 2, 0, 5, 7, 1]
+    ];
+    var SQ = 40, DURATION = 650, STAGGER = 70, INTERVAL = 3200;
+    var NS = 'http://www.w3.org/2000/svg';
+    var queens = [];
+    board.querySelectorAll('.nq-q').forEach(function (q) { queens[+q.getAttribute('data-row')] = q; });
+    var trails = board.querySelector('.nq-trails');
+    var index = 0, cols = SOLUTIONS[0].slice(), busy = false, timer = 0, firstTimer = 0;
+    var centre = function (c) { return c * SQ + SQ / 2; };
+    var ease = function (p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+
+    function step() {
+      if (busy || !board.isConnected || document.hidden) return;
+      busy = true;
+      index = (index + 1) % SOLUTIONS.length;
+      var next = SOLUTIONS[index];
+      var moves = [];
+      for (var r = 0; r < 8; r++) {
+        if (cols[r] !== next[r]) moves.push({ r: r, from: centre(cols[r]), to: centre(next[r]), y: centre(r) });
+      }
+      moves.forEach(function (m, i) {
+        var line = document.createElementNS(NS, 'line');
+        line.setAttribute('class', 'nq-trail');
+        line.setAttribute('x1', m.from); line.setAttribute('x2', m.from);
+        line.setAttribute('y1', m.y); line.setAttribute('y2', m.y);
+        trails.appendChild(line);
+        m.line = line; m.delay = i * STAGGER; m.done = false;
+      });
+      var start = performance.now();
+      requestAnimationFrame(function frame(now) {
+        var finished = true;
+        moves.forEach(function (m) {
+          var p = Math.min(1, Math.max(0, (now - start - m.delay) / DURATION));
+          var x = m.from + (m.to - m.from) * ease(p);
+          queens[m.r].setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + m.y + ')');
+          m.line.setAttribute('x2', x.toFixed(1));
+          if (p < 1) { finished = false; }
+          else if (!m.done) {
+            m.done = true;
+            m.line.classList.add('is-fading');
+            setTimeout(function () { m.line.remove(); }, 600);
+          }
+        });
+        if (!finished) requestAnimationFrame(frame);
+        else { cols = next.slice(); busy = false; }
+      });
+    }
+    function play() {
+      if (timer || firstTimer) return;
+      firstTimer = setTimeout(function () { firstTimer = 0; step(); timer = setInterval(step, INTERVAL); }, 450);
+    }
+    function stop() {
+      clearTimeout(firstTimer); clearInterval(timer); firstTimer = 0; timer = 0;
+    }
+
+    if (mqFine.matches) {
+      card.addEventListener('pointerenter', play);
+      card.addEventListener('pointerleave', stop);
+      card.addEventListener('focusin', play);
+      card.addEventListener('focusout', function (e) { if (!card.contains(e.relatedTarget)) stop(); });
+    } else if ('IntersectionObserver' in window) {
+      var shown = false;
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !shown) {
+          shown = true;
+          setTimeout(step, 600);
+          setTimeout(step, 3200);
+        } else if (!entries[0].isIntersecting) {
+          shown = false;
+        }
+      }, { threshold: 0.6 }).observe(board);
+      board.addEventListener('click', step);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+  })();
+
   /* ---------- Cursor glow: desktop with a mouse, motion allowed ----------
      A soft light follows the pointer; the section and the card under it light up. */
   if (mqFine.matches && !mqReduce.matches) {
