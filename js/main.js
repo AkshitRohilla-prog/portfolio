@@ -218,21 +218,29 @@
     hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
   }
 
-  /* ---------- Hero network visual: lazy-loaded, wide screens only ---------- */
+  /* ---------- Hero network visual: lazy-loaded on every screen size, after the page has loaded ---------- */
   var netHost = document.querySelector('.layer--net');
-  if (netHost && hero && 'IntersectionObserver' in window && mqWide.matches && !mqReduce.matches) {
-    var netIO = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      netIO.disconnect();
-      var s = document.createElement('script');
-      s.src = 'js/hero3d.js';
-      s.async = true;
-      s.onload = function () {
-        if (window.HeroNet) window.HeroNet.init(netHost, hero);
-      };
-      document.body.appendChild(s);
-    });
-    netIO.observe(hero);
+  if (netHost && hero && 'IntersectionObserver' in window && !mqReduce.matches) {
+    var startNet = function () {
+      var netIO = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        netIO.disconnect();
+        var s = document.createElement('script');
+        s.src = 'js/hero3d.js';
+        s.async = true;
+        s.onload = function () {
+          if (window.HeroNet) window.HeroNet.init(netHost, hero);
+        };
+        document.body.appendChild(s);
+      });
+      netIO.observe(hero);
+    };
+    var whenIdle = function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(startNet, { timeout: 2000 });
+      else setTimeout(startNet, 600);
+    };
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
   }
 
   /* ---------- Scroll reveals with GSAP (only if it loaded) ---------- */

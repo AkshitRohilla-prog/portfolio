@@ -1,11 +1,11 @@
 /* Subtle rotating network of connected nodes behind the hero photo.
    Plain Canvas 2D with a small 3D projection (no Three.js needed).
-   Loaded by main.js only when the hero is visible, the viewport is at least
-   768 px wide and reduced motion is off. Pauses when off-screen or the tab is hidden. */
+   Loaded by main.js after the page has loaded, when the hero is visible and reduced
+   motion is off. Fewer nodes on small screens. Pauses when off-screen or the tab is hidden. */
 (function () {
   'use strict';
 
-  var COUNT = 42;
+  var COUNT = window.innerWidth < 768 ? 30 : 42;
   var LINKS_PER_NODE = 3;
   var MAX_DPR = 1.5;
 
@@ -108,7 +108,7 @@
     function schedule() {
       if (!raf && visible && !document.hidden && wideEnough()) raf = requestAnimationFrame(frame);
     }
-    function wideEnough() { return window.innerWidth >= 768; }
+    function wideEnough() { return true; }
 
     resize();
     if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(canvas);

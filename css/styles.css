@@ -479,15 +479,24 @@ button { font: inherit; color: inherit; }
 .float-chip--b { right: -10%; top: 52%; }
 .float-chip--c { left: -4%; bottom: 16%; }
 
+/* Tablet and phone: the photo stage leads, above the headline, with the same layers as desktop */
 @media (max-width: 900px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .hero__visual { order: 2; }
-  .stage { width: min(78vw, 360px); }
-  .float-chip--a { left: -14%; }
-  .float-chip--b { right: -14%; }
+  .hero { padding-top: clamp(1.25rem, 5vw, 2.5rem); }
+  .hero__inner { grid-template-columns: 1fr; gap: clamp(1.25rem, 4vw, 2rem); }
+  .hero__visual { order: -1; }
+  .stage { width: min(52vw, 320px); }
+  .float-chip--a { left: -26%; }
+  .float-chip--b { right: -26%; }
+  .float-chip--c { left: -20%; }
 }
 @media (max-width: 480px) {
-  .layer--chips { display: none; }
+  .stage { width: min(56vw, 230px); }
+  .float-chip { font-size: .72rem; padding: .32rem .6rem; gap: .4rem; }
+  .float-chip::before { width: 5px; height: 5px; }
+  .float-chip--a { left: -30%; top: 26%; }
+  .float-chip--b { right: -30%; top: 50%; }
+  .float-chip--c { left: -24%; bottom: 14%; }
+  .pill { margin-bottom: var(--sp-4); font-size: .78rem; padding: .4rem .8rem .4rem .7rem; white-space: nowrap; }
   .hero__intro { font-size: 1.1rem; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__tagline { letter-spacing: .12em; line-height: 1.9; }
