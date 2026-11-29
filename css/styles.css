@@ -79,7 +79,7 @@
   --gutter: clamp(16px, 4vw, 40px);
 }
 
-/* Light theme: chosen explicitly, or followed from the OS when no choice is stored / JS is off */
+/* Light theme: only when chosen with the toggle (dark is the default everywhere) */
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #F4F3F8;
@@ -105,34 +105,6 @@
   --topbar-bg: rgba(244, 243, 248, .78);
   --chip-bg: rgba(255, 255, 255, .85);
   --grid-line: rgba(0, 119, 138, .14);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #F4F3F8;
-    --surface: #FFFFFF;
-    --surface-2: #F7F4FD;
-    --border: #DDD9E8;
-    --border-strong: #C9C2DC;
-    --text: #1C1D20;
-    --muted: #5A5C66;
-    --accent: #00778A;
-    --accent-text: #00707F;
-    --accent-fill: #00E5FF;
-    --on-accent: #050505;
-    --glow: #B79BF0;
-    --glow-rgb: 183, 155, 240;
-    --glow-soft: rgba(183, 155, 240, .32);
-    --accent-rgb: 0, 119, 138;
-    --edge: drop-shadow(0 0 1.2px rgba(0, 150, 175, .75)) drop-shadow(0 10px 18px rgba(60, 40, 110, .12));
-    --ghost-filter: blur(20px) brightness(1.1) sepia(1) hue-rotate(215deg) saturate(2.4);
-    --ghost-opacity: .45;
-    --shadow-card: 0 1px 2px rgba(28, 29, 32, .04), 0 18px 40px -28px rgba(60, 40, 110, .28);
-    --shadow-hover: 0 0 0 1px rgba(0, 119, 138, .45), 0 24px 50px -26px rgba(0, 119, 138, .35), 0 30px 60px -34px rgba(120, 90, 200, .45);
-    --topbar-bg: rgba(244, 243, 248, .78);
-    --chip-bg: rgba(255, 255, 255, .85);
-    --grid-line: rgba(0, 119, 138, .14);
-  }
 }
 
 /* 3. Base ----------------------------------------------------------------- */
@@ -671,7 +643,6 @@ button { font: inherit; color: inherit; }
 .nq-a { fill: var(--surface); }
 .nq-b { fill: var(--surface-2); }
 :root[data-theme="light"] .nq-b { fill: #E9E4F6; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .nq-b { fill: #E9E4F6; } }
 .nq-frame { fill: none; stroke: var(--border-strong); stroke-width: 1; }
 .nq-q circle { fill: var(--accent-fill); }
 .nq-q path { fill: var(--on-accent); }
