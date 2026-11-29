@@ -108,7 +108,7 @@ Only March 2025 and the degree dates are real dates. Keep project items undated,
 The three Contact links are `.contact-link` items: "Email me" (the cyan main action), "Connect on LinkedIn" and "Explore my GitHub". The email address appears as text inside the email link.
 
 ### Colours
-The tokens at the top of `css/styles.css` define the dark theme (`:root`) and the light theme (`:root[data-theme="light"]`, repeated once inside the `prefers-color-scheme` block for visitors without JavaScript). Change both light blocks together.
+The tokens at the top of `css/styles.css` define the dark theme (`:root`, the default) and the light theme (`:root[data-theme="light"]`, used only when chosen with the toggle).
 
 ## Regenerate screenshots and the social image
 
@@ -162,8 +162,11 @@ Every push to the main branch redeploys automatically.
 - Real screenshots at `assets/screenshots/student-portal.webp` or `n-queens.webp` (picked up automatically).
 
 ## Notes
-- Three.js was not needed: the hero network is a small Canvas 2D script (about 5 KB). It loads only when the hero is visible, on screens at least 768 px wide, with reduced motion off. It caps pixel density at 1.5 and pauses when hidden or scrolled away.
-- With JavaScript off, every section is still fully readable, and the theme follows the operating system.
+- **Theme:** dark is the default for every visitor, whatever their device setting, including with JavaScript off. The light theme appears only when someone chooses it with the toggle, and that choice is remembered (`localStorage`).
+- **Hero network:** Three.js was not needed. The network is a small Canvas 2D script (about 5 KB). It loads after the page has finished loading, on every screen size (30 nodes on phones, 42 on larger screens), with reduced motion off. It caps pixel density at 1.5 and pauses when hidden or scrolled away.
+- **Phones and tablets:** the photo stage (glow, network, floating chips, cyan edge) sits above the headline, so it looks like the desktop hero.
+- **Cursor glow:** on desktop with a mouse, a soft light follows the pointer. The section under it brightens slightly, and the card or skill group under it gets a spotlight (`.cursor-glow`, `.glow-on`, `.is-lit` in `css/styles.css`; script in `js/main.js`). It is off on touch screens and with reduced motion.
+- With JavaScript off, every section is still fully readable, in the dark theme.
 - Scroll reveals only fade opacity, never `visibility`. Content that hasn't been revealed yet stays reachable by keyboard, and anything that receives focus is revealed at once.
 - Link previews use the description "Software Engineering student in Berlin. Building software, learning to secure it." (81 characters), set in the `description`, `og:description` and `twitter:description` tags.
 - Fonts: Sora, DM Sans and JetBrains Mono under the SIL Open Font License (`assets/fonts/LICENSE-OFL.txt`).

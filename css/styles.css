@@ -968,6 +968,32 @@ button { font: inherit; color: inherit; }
 .footer__top { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 .footer__top:hover { color: var(--accent-text); }
 
+/* 11b. Cursor glow (desktop with a mouse only; enabled by js/main.js) -------- */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; z-index: -1;
+  width: 620px; height: 620px; margin: -310px 0 0 -310px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--glow-rgb), .30) 0%, rgba(var(--accent-rgb), .05) 35%, transparent 68%);
+  opacity: 0; transition: opacity var(--t-slow) var(--ease);
+  will-change: transform;
+}
+.cursor-glow.is-on { opacity: 1; }
+:root[data-theme="light"] .cursor-glow { background: radial-gradient(circle, rgba(var(--glow-rgb), .30) 0%, rgba(var(--accent-rgb), .04) 35%, transparent 68%); }
+/* the section under the cursor brightens a little */
+.glow-on .section::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow-rgb), .16), transparent 60%);
+  opacity: 0; transition: opacity var(--t-slow) var(--ease);
+}
+.glow-on .section.is-lit::after { opacity: 1; }
+/* the card under the cursor gets a spotlight that follows the pointer */
+.glow-on .card.is-lit, .glow-on .skill-group.is-lit {
+  background-image:
+    radial-gradient(420px circle at var(--cx, 50%) var(--cy, 50%), rgba(var(--accent-rgb), .08), transparent 60%),
+    radial-gradient(640px circle at var(--cx, 50%) var(--cy, 50%), rgba(var(--glow-rgb), .22), transparent 65%);
+  border-color: rgba(var(--accent-rgb), .35);
+}
+
 /* 12. Motion preferences -------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

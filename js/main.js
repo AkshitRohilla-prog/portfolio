@@ -243,6 +243,62 @@
     else window.addEventListener('load', whenIdle, { once: true });
   }
 
+  /* ---------- Cursor glow: desktop with a mouse, motion allowed ----------
+     A soft light follows the pointer; the section and the card under it light up. */
+  if (mqFine.matches && !mqReduce.matches) {
+    doc.classList.add('glow-on');
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(glow, document.body.firstChild);
+    var gx = -9999, gy = -9999, px = 0, py = 0, havePointer = false, glowRaf = 0;
+    var litSection = null, litCard = null;
+    var light = function (el, cls, prev) {
+      if (prev && prev !== el) prev.classList.remove(cls);
+      if (el) el.classList.add(cls);
+      return el;
+    };
+    var updateTargets = function () {
+      var el = document.elementFromPoint(px, py);
+      var sec = el && el.closest('.section');
+      var card = el && el.closest('.card, .skill-group');
+      if (sec !== litSection) litSection = light(sec, 'is-lit', litSection);
+      if (card !== litCard) litCard = light(card, 'is-lit', litCard);
+      if (sec) {
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--mx', (px - r.left) + 'px');
+        sec.style.setProperty('--my', (py - r.top) + 'px');
+      }
+      if (card) {
+        var c = card.getBoundingClientRect();
+        card.style.setProperty('--cx', (px - c.left) + 'px');
+        card.style.setProperty('--cy', (py - c.top) + 'px');
+      }
+    };
+    var tick = function () {
+      glowRaf = 0;
+      if (gx === -9999) { gx = px; gy = py; }
+      gx += (px - gx) * 0.18;
+      gy += (py - gy) * 0.18;
+      glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+      updateTargets();
+      if (Math.abs(px - gx) > 0.5 || Math.abs(py - gy) > 0.5) glowRaf = requestAnimationFrame(tick);
+    };
+    var kickGlow = function () { if (!glowRaf) glowRaf = requestAnimationFrame(tick); };
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      if (!havePointer) { havePointer = true; glow.classList.add('is-on'); }
+      kickGlow();
+    }, { passive: true });
+    window.addEventListener('scroll', function () { if (havePointer) kickGlow(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () {
+      havePointer = false; glow.classList.remove('is-on');
+      litSection = light(null, 'is-lit', litSection);
+      litCard = light(null, 'is-lit', litCard);
+    });
+  }
+
   /* ---------- Scroll reveals with GSAP (only if it loaded) ---------- */
   function reveals() {
     if (!window.gsap || !window.ScrollTrigger || mqReduce.matches) return;
