@@ -79,6 +79,13 @@ The N-Queens card shows an inline SVG board with glowing queens, captioned "Illu
 
 To change the arrangements, edit `SOLUTIONS` in the script. Each entry lists the column (0 to 7) of the queen in rows 1 to 8, and must be a valid solution. If `assets/screenshots/n-queens.webp` is added, that real image replaces the diagram automatically.
 
+### Road Issues results
+The results table on the Road Issues card uses only figures from the saved outputs of `Codes/machine-learning (1).ipynb` in the road-issues-detection-ml-project repo:
+- **Accuracy and macro F1:** cell 52, "Model Comparison Table".
+- **Test-split sizes:** cells 16 and 17. The test split is 633 images: 503 pothole, 102 damaged road, 28 mixed.
+
+Accuracy is shown as a percentage (0.9889 → 98.89%) and macro F1 exactly as printed. Never round up or add figures that aren't in the repo.
+
 ### Edit project text
 All text is in `index.html`. Each project is one `<article class="card project …">`. Edit the description, the "My contribution" box, the `<details>` "Technical detail" block, the tags and the buttons in place. Rules worth keeping: no accuracy numbers, no project counts, no invented details.
 
@@ -165,6 +172,7 @@ Every push to the main branch redeploys automatically.
 **Add new site → Import from Git**, no build command, publish directory `.`. `404.html` is used automatically. `vercel.json` is ignored; add a `_headers` file if you want the same caching rules.
 
 ## Optional additions
+- **CV download:** not on the site yet. Add a public version of the PDF (no phone number, address or date of birth) and a "Download CV" button in the hero and Contact, with `download="Akshit-Rohilla-CV.pdf"`.
 - Real screenshots at `assets/screenshots/student-portal.webp` or `n-queens.webp` (picked up automatically).
 
 ## Notes
@@ -175,4 +183,5 @@ Every push to the main branch redeploys automatically.
 - With JavaScript off, every section is still fully readable, in the dark theme.
 - Scroll reveals only fade opacity, never `visibility`. Content that hasn't been revealed yet stays reachable by keyboard, and anything that receives focus is revealed at once.
 - Link previews use the description "Software Engineering student in Berlin. Building software, learning to secure it." (81 characters), set in the `description`, `og:description` and `twitter:description` tags.
+- **Cache busting:** `index.html` loads `css/styles.css?v=…` and `js/main.js?v=…`, and `main.js` loads `js/hero3d.js?v=…`. Change the `?v=` value in both files whenever CSS or JS changes. `vercel.json` also tells browsers to re-check those files on every visit.
 - Fonts: Sora, DM Sans and JetBrains Mono under the SIL Open Font License (`assets/fonts/LICENSE-OFL.txt`).

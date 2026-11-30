@@ -226,7 +226,7 @@
         if (!entries[0].isIntersecting) return;
         netIO.disconnect();
         var s = document.createElement('script');
-        s.src = 'js/hero3d.js';
+        s.src = 'js/hero3d.js?v=20261129'; // bump together with the ?v= in index.html
         s.async = true;
         s.onload = function () {
           if (window.HeroNet) window.HeroNet.init(netHost, hero);
@@ -245,8 +245,9 @@
 
   /* ---------- N-Queens board: queens glide between verified valid solutions ----------
      One queen per row, so each queen only slides sideways along its own row and leaves a short
-     trail that fades on arrival. Desktop: plays while the card is hovered or focused.
-     Touch: two changes when the board comes into view (done within 5 s), and a tap shows the next.
+     trail that fades on arrival. Every screen: two changes when the board comes into view
+     (done within 5 s). Desktop: keeps playing while the card is hovered or focused.
+     Touch: a tap shows the next arrangement.
      Off with reduced motion. Every resting position is a valid 8-queens solution. */
   (function () {
     var board = document.querySelector('.nq-board');
@@ -311,22 +312,26 @@
       clearTimeout(firstTimer); clearInterval(timer); firstTimer = 0; timer = 0;
     }
 
-    if (mqFine.matches) {
-      card.addEventListener('pointerenter', play);
-      card.addEventListener('pointerleave', stop);
-      card.addEventListener('focusin', play);
-      card.addEventListener('focusout', function (e) { if (!card.contains(e.relatedTarget)) stop(); });
-    } else if ('IntersectionObserver' in window) {
+    // Every screen: a short preview (two changes) each time the board comes into view.
+    if ('IntersectionObserver' in window) {
       var shown = false;
       new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting && !shown) {
           shown = true;
-          setTimeout(step, 600);
-          setTimeout(step, 3200);
+          setTimeout(function () { if (!timer && !firstTimer) step(); }, 600);
+          setTimeout(function () { if (!timer && !firstTimer) step(); }, 3200);
         } else if (!entries[0].isIntersecting) {
           shown = false;
         }
       }, { threshold: 0.6 }).observe(board);
+    }
+    if (mqFine.matches) {
+      // Desktop: keeps playing while the card is hovered or has keyboard focus.
+      card.addEventListener('pointerenter', play);
+      card.addEventListener('pointerleave', stop);
+      card.addEventListener('focusin', play);
+      card.addEventListener('focusout', function (e) { if (!card.contains(e.relatedTarget)) stop(); });
+    } else {
       board.addEventListener('click', step);
     }
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
