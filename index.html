@@ -300,10 +300,10 @@
 
     <!-- ============ PROJECTS ============ -->
     <!-- Card anatomy (keep the same order on every card):
-         image (optional) · meta (label, Individual project badge) · title · What it does (+ My part for team or supervised work) · tags ·
+         image (optional) · meta (label, Individual project badge) · title · What it does (+ My part for team work) · tags ·
          "Technical detail" (expandable, for longer text) · link buttons ("Live demo", "GitHub").
-         Cards without an image use project--compact. If a file appears at the path in data-auto-shot,
-         js/main.js loads it and turns the card into an image card automatically. -->
+         A card with data-auto-shot (N-Queens) shows that image automatically once the file exists:
+         js/main.js loads it in place of the card's current media. -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <header class="section__head reveal">
@@ -391,13 +391,12 @@
             </div>
           </article>
 
-          <!-- Student Community Portal (private: no image unless assets/screenshots/student-portal.webp exists) -->
-          <article class="card project project--compact project--solo reveal" aria-labelledby="p-portal"
-                   data-auto-shot="assets/screenshots/student-portal.webp"
-                   data-auto-alt="Screenshot of the Student Community Portal">
-            <span class="project__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="icon"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            </span>
+          <!-- Student Community Portal (private project: only the login page is shown) -->
+          <article class="card project project--wide reveal" aria-labelledby="p-portal">
+            <div class="project__media">
+              <img src="assets/screenshots/student-portal.webp" width="1400" height="875" loading="lazy" decoding="async"
+                   alt="Login page of the Student Community Portal with a Welcome Back heading and a Sign In form">
+            </div>
             <div class="project__body">
               <p class="project__meta"><span class="label">University</span><span>Team of four · Agile and Frontend Engineering</span></p>
               <h4 class="project__title" id="p-portal">Student Community Portal</h4>
@@ -429,12 +428,11 @@
               <figcaption id="nq-cap">Illustration of one valid solution</figcaption>
             </figure>
           <div class="project__body">
-              <p class="project__meta"><span class="label">University</span><span>Supervised by Prof. Raja Hashim Ali</span></p>
+              <p class="project__meta"><span class="label">University</span><span class="badge-solo">Individual project</span><span>Supervised by Prof. Raja Hashim Ali</span></p>
               <h4 class="project__title" id="p-nqueens">N-Queens: Algorithm Benchmark</h4>
               <div class="project__contrib">
                 <p class="contrib__label">What it does</p>
                 <p>N-Queens is a classic puzzle: place N queens on an N×N chessboard so that none can capture another. This project compares four ways of solving it (depth-first search, hill climbing, simulated annealing and a genetic algorithm) on boards from 10×10 up to 500×500, measuring speed, memory use and solution quality.</p>
-                <p class="contrib__part"><span class="contrib__part-label">My part:</span> Built the benchmark and plotted the results.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li><li>Algorithms</li><li>matplotlib</li>
@@ -523,7 +521,7 @@
             <h3 class="jgroup__title" id="jg-uni"><span class="jgroup__dot" aria-hidden="true"></span>University projects</h3>
             <ul class="jlist">
               <li>Built the frontend of the Student Community Portal in an Agile team</li>
-              <li>Completed the N-Queens algorithm benchmark with a supervising professor</li>
+              <li>Completed the N-Queens algorithm benchmark under a supervising professor</li>
               <li>Built and deployed the Road Issues Detection project on my own</li>
               <li>Designed and launched Neighborly</li>
             </ul>

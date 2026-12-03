@@ -44,7 +44,7 @@ If the new image has a different size, update `width`/`height` on the `<img>` ta
 ### Add a project screenshot
 Screenshots are 1440 × 900 WebP files in `assets/screenshots/`.
 
-**Student Community Portal and N-Queens:** just save the image as `assets/screenshots/student-portal.webp` or `assets/screenshots/n-queens.webp`. `js/main.js` checks for these files and shows them automatically. The Portal's text card becomes an image card, and on N-Queens the real image replaces the board diagram. No HTML edit is needed. Use only real screenshots.
+**N-Queens:** save a real image as `assets/screenshots/n-queens.webp` and `js/main.js` shows it in place of the board diagram automatically. The **Student Community Portal** card shows `assets/screenshots/student-portal.webp`: its login page only, cropped to 16:10, because the project is private.
 
 On Vercel, missing files in that folder are routed to `assets/screenshots/missing.txt` (see `vercel.json`), so the check never logs a 404. On other hosts a missing image logs one harmless 404 in the console.
 
@@ -62,7 +62,7 @@ Every card follows the same order:
 1. image (optional)
 2. label (University / Personal), plus an **Individual project** badge (`.badge-solo`) for solo work
 3. title
-4. **What it does** box: a plain-language explanation. Team or supervised projects add a **My part** line (`.contrib__part`).
+4. **What it does** box: a plain-language explanation. Team projects add a **My part** line (`.contrib__part`); currently only the Student Community Portal.
 5. tags
 6. **Technical detail**: expandable, for anything longer
 7. buttons: **View live demo** (`pbtn pbtn--demo`) and **View on GitHub** (`pbtn pbtn--code`). The Shiv Enterprises card says **Visit site**.
@@ -165,7 +165,7 @@ Every push to the main branch redeploys automatically.
 
 ## Optional additions
 - **CV download:** not on the site yet. Add a public version of the PDF (no phone number, address or date of birth) and a "Download CV" button in the hero and Contact, with `download="Akshit-Rohilla-CV.pdf"`.
-- Real screenshots at `assets/screenshots/student-portal.webp` or `n-queens.webp` (picked up automatically).
+- A real screenshot at `assets/screenshots/n-queens.webp` (picked up automatically).
 
 ## Notes
 - **Theme:** dark is the default for every visitor, whatever their device setting, including with JavaScript off. The light theme appears only when someone chooses it with the toggle, and that choice is remembered (`localStorage`).
