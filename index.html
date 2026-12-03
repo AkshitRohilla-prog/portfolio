@@ -44,11 +44,11 @@
   <link rel="preload" href="assets/fonts/sora-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/photo-cutout-560.webp 560w, assets/photo-cutout.webp 838w" imagesizes="(max-width: 480px) 56vw, (max-width: 900px) 52vw, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=20261129">
+  <link rel="stylesheet" href="css/styles.css?v=20261203">
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js?v=20261129" defer></script>
+  <script src="js/main.js?v=20261203" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,9 +103,9 @@
           </div>
           <ul class="hero__meta hero-in" style="--d:6" aria-label="Contact and profiles">
             <li>
-              <a href="mailto:akshitrohilla.in@gmail.com">
+              <a href="mailto:rohillaakshit.in@gmail.com">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
-                <span><span class="sr-only">Email: </span>akshitrohilla.in@gmail.com</span>
+                <span><span class="sr-only">Email: </span>rohillaakshit.in@gmail.com</span>
               </a>
             </li>
             <li>
@@ -181,7 +181,7 @@
         <header class="section__head reveal">
           <p class="eyebrow">Skills</p>
           <h2 class="section__title" id="skills-title">What I work with, and where I used it.</h2>
-          <p class="section__sub">Most skills are tagged with where they come from. Select one for a short note.</p>
+          <p class="section__sub">Every skill is tagged with where it comes from. Select one for a short note.</p>
           <ul class="skills-legend" aria-label="Label meanings">
             <li><span class="chip__src">Project</span> applied in my own work</li>
             <li><span class="chip__src">Coursework</span> taught in university modules</li>
@@ -270,9 +270,9 @@
             <h3 class="skill-group__title" id="sg-tools">Tools</h3>
             <ul class="chips" role="list">
               <li><button class="chip" type="button" aria-pressed="false" data-skill="linux"><span class="chip__name">Linux</span><span class="chip__src"><span class="sr-only">, from </span>Self-study</span></button></li>
-              <li><button class="chip" type="button" aria-pressed="false" data-skill="windows"><span class="chip__name">Windows</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-skill="windows"><span class="chip__name">Windows</span><span class="chip__src"><span class="sr-only">, from </span>Self-study</span></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-skill="git-github"><span class="chip__name">Git/GitHub</span><span class="chip__src"><span class="sr-only">, from </span>Project</span></button></li>
-              <li><button class="chip" type="button" aria-pressed="false" data-skill="vs-code"><span class="chip__name">VS Code</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false" data-skill="vs-code"><span class="chip__name">VS Code</span><span class="chip__src"><span class="sr-only">, from </span>Self-study</span></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-skill="jira"><span class="chip__name">Jira</span><span class="chip__src"><span class="sr-only">, from </span>Project</span></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-skill="kaggle"><span class="chip__name">Kaggle</span><span class="chip__src"><span class="sr-only">, from </span>Project</span></button></li>
               <li><button class="chip" type="button" aria-pressed="false" data-skill="latex-overleaf"><span class="chip__name">LaTeX/Overleaf</span><span class="chip__src"><span class="sr-only">, from </span>Project</span></button></li>
@@ -300,7 +300,7 @@
 
     <!-- ============ PROJECTS ============ -->
     <!-- Card anatomy (keep the same order on every card):
-         image (optional) · meta · title · one-sentence description · My contribution · tags ·
+         image (optional) · meta (label, Individual project badge) · title · What it does (+ My part for team or supervised work) · tags ·
          "Technical detail" (expandable, for longer text) · link buttons ("Live demo", "GitHub").
          Cards without an image use project--compact. If a file appears at the path in data-auto-shot,
          js/main.js loads it and turns the card into an image card automatically. -->
@@ -321,30 +321,11 @@
                    alt="Screenshot of the Road Issues Detection Streamlit app: the upload panel and the three recognised damage classes">
             </div>
             <div class="project__body">
-              <p class="project__meta"><span class="label">University</span><span>Individual project · Deep learning</span></p>
+              <p class="project__meta"><span class="label">University</span><span class="badge-solo">Individual project</span><span>Deep learning</span></p>
               <h4 class="project__title" id="p-road">Road Issues Detection</h4>
-              <p class="project__desc">A deep-learning system that classifies road images into three damage classes (pothole, damaged road, mixed issues), intended to support road inspection.</p>
               <div class="project__contrib">
-                <p class="contrib__label">My contribution</p>
-                <p>Built entirely on my own, from dataset preparation and training to evaluation, the prototype and the report.</p>
-              </div>
-              <!-- Figures copied exactly from the saved outputs of Codes/road_damage_classification.ipynb in the
-                   road-issues-detection-ml-project repo (cell 52 "Model Comparison Table"; split sizes from cells 16-17). -->
-              <div class="results">
-                <p class="results__caption" id="road-results">Results on the held-out test split</p>
-                <div class="results__frame">
-                <table class="results__table" aria-labelledby="road-results">
-                  <thead>
-                    <tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr class="is-best"><th scope="row">EfficientNetV2‑S <span class="results__best">Best</span></th><td>98.89%</td><td>0.9689</td></tr>
-                    <tr><th scope="row">ConvNeXt‑Tiny</th><td>98.26%</td><td>0.9473</td></tr>
-                    <tr><th scope="row">Custom CNN baseline</th><td>49.45%</td><td>0.3053</td></tr>
-                  </tbody>
-                </table>
-                </div>
-                <p class="results__note">Measured on 633 test images kept out of training (503 pothole, 102 damaged road, 28 mixed). The classes are imbalanced, so macro F1 is the fairer measure. A university prototype evaluated on one split, not a production system.</p>
+                <p class="contrib__label">What it does</p>
+                <p>Looks at a photo of a road and says what kind of damage it shows: a pothole, general road damage, or a mix of issues. The idea is to help road inspections. I trained and compared three image-recognition models, including one I built myself, and checked which parts of the photo each model relied on. A small web app lets anyone upload a photo and try it.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li><li>PyTorch</li><li>Streamlit</li><li>LaTeX</li>
@@ -381,12 +362,11 @@
                    alt="Screenshot of the Neighborly home page in guest view, with the headline Good food shouldn't go to waste">
             </div>
             <div class="project__body">
-              <p class="project__meta"><span class="label">University</span><span>GUI Design and Web Optimization</span></p>
+              <p class="project__meta"><span class="label">University</span><span class="badge-solo">Individual project</span><span>GUI Design and Web Optimization</span></p>
               <h4 class="project__title" id="p-neighborly">Neighborly</h4>
-              <p class="project__desc">A web app where neighbours share leftover food before it spoils.</p>
               <div class="project__contrib">
-                <p class="contrib__label">My contribution</p>
-                <p>Designed and built the app and improved it from interviews and in-class testing.</p>
+                <p class="contrib__label">What it does</p>
+                <p>A web app where neighbours share leftover food instead of throwing it away. One person posts what they have, and another claims it. Anyone can browse, but you need an account to post or claim. I improved it after interviews and in-class testing.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>JavaScript</li><li>Firebase</li><li>GitHub Pages</li>
@@ -421,10 +401,10 @@
             <div class="project__body">
               <p class="project__meta"><span class="label">University</span><span>Team of four · Agile and Frontend Engineering</span></p>
               <h4 class="project__title" id="p-portal">Student Community Portal</h4>
-              <p class="project__desc">A Flask-based web portal for student communities, built over several sprints.</p>
               <div class="project__contrib">
-                <p class="contrib__label">My contribution</p>
-                <p>The frontend (HTML, CSS) and Jira sprint tracking and task management.</p>
+                <p class="contrib__label">What it does</p>
+                <p>A web portal for student communities, built over several sprints in an Agile team. The pages in the menu are Members, Documents, Voting, Analytics and Notifications.</p>
+                <p class="contrib__part"><span class="contrib__part-label">My part:</span> The frontend (HTML and CSS) and Jira sprint tracking.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Flask</li><li>HTML</li><li>CSS</li><li>Jira</li>
@@ -445,16 +425,16 @@
                    data-auto-shot="assets/screenshots/n-queens.webp"
                    data-auto-alt="N-Queens algorithm benchmark results">
             <figure class="project__media project__media--figure">
-              <svg class="nq-board" viewBox="0 0 320 320" role="img" aria-labelledby="nq-cap"><g><rect class="nq-a" x="0" y="0" width="40" height="40"/><rect class="nq-b" x="40" y="0" width="40" height="40"/><rect class="nq-a" x="80" y="0" width="40" height="40"/><rect class="nq-b" x="120" y="0" width="40" height="40"/><rect class="nq-a" x="160" y="0" width="40" height="40"/><rect class="nq-b" x="200" y="0" width="40" height="40"/><rect class="nq-a" x="240" y="0" width="40" height="40"/><rect class="nq-b" x="280" y="0" width="40" height="40"/><rect class="nq-b" x="0" y="40" width="40" height="40"/><rect class="nq-a" x="40" y="40" width="40" height="40"/><rect class="nq-b" x="80" y="40" width="40" height="40"/><rect class="nq-a" x="120" y="40" width="40" height="40"/><rect class="nq-b" x="160" y="40" width="40" height="40"/><rect class="nq-a" x="200" y="40" width="40" height="40"/><rect class="nq-b" x="240" y="40" width="40" height="40"/><rect class="nq-a" x="280" y="40" width="40" height="40"/><rect class="nq-a" x="0" y="80" width="40" height="40"/><rect class="nq-b" x="40" y="80" width="40" height="40"/><rect class="nq-a" x="80" y="80" width="40" height="40"/><rect class="nq-b" x="120" y="80" width="40" height="40"/><rect class="nq-a" x="160" y="80" width="40" height="40"/><rect class="nq-b" x="200" y="80" width="40" height="40"/><rect class="nq-a" x="240" y="80" width="40" height="40"/><rect class="nq-b" x="280" y="80" width="40" height="40"/><rect class="nq-b" x="0" y="120" width="40" height="40"/><rect class="nq-a" x="40" y="120" width="40" height="40"/><rect class="nq-b" x="80" y="120" width="40" height="40"/><rect class="nq-a" x="120" y="120" width="40" height="40"/><rect class="nq-b" x="160" y="120" width="40" height="40"/><rect class="nq-a" x="200" y="120" width="40" height="40"/><rect class="nq-b" x="240" y="120" width="40" height="40"/><rect class="nq-a" x="280" y="120" width="40" height="40"/><rect class="nq-a" x="0" y="160" width="40" height="40"/><rect class="nq-b" x="40" y="160" width="40" height="40"/><rect class="nq-a" x="80" y="160" width="40" height="40"/><rect class="nq-b" x="120" y="160" width="40" height="40"/><rect class="nq-a" x="160" y="160" width="40" height="40"/><rect class="nq-b" x="200" y="160" width="40" height="40"/><rect class="nq-a" x="240" y="160" width="40" height="40"/><rect class="nq-b" x="280" y="160" width="40" height="40"/><rect class="nq-b" x="0" y="200" width="40" height="40"/><rect class="nq-a" x="40" y="200" width="40" height="40"/><rect class="nq-b" x="80" y="200" width="40" height="40"/><rect class="nq-a" x="120" y="200" width="40" height="40"/><rect class="nq-b" x="160" y="200" width="40" height="40"/><rect class="nq-a" x="200" y="200" width="40" height="40"/><rect class="nq-b" x="240" y="200" width="40" height="40"/><rect class="nq-a" x="280" y="200" width="40" height="40"/><rect class="nq-a" x="0" y="240" width="40" height="40"/><rect class="nq-b" x="40" y="240" width="40" height="40"/><rect class="nq-a" x="80" y="240" width="40" height="40"/><rect class="nq-b" x="120" y="240" width="40" height="40"/><rect class="nq-a" x="160" y="240" width="40" height="40"/><rect class="nq-b" x="200" y="240" width="40" height="40"/><rect class="nq-a" x="240" y="240" width="40" height="40"/><rect class="nq-b" x="280" y="240" width="40" height="40"/><rect class="nq-b" x="0" y="280" width="40" height="40"/><rect class="nq-a" x="40" y="280" width="40" height="40"/><rect class="nq-b" x="80" y="280" width="40" height="40"/><rect class="nq-a" x="120" y="280" width="40" height="40"/><rect class="nq-b" x="160" y="280" width="40" height="40"/><rect class="nq-a" x="200" y="280" width="40" height="40"/><rect class="nq-b" x="240" y="280" width="40" height="40"/><rect class="nq-a" x="280" y="280" width="40" height="40"/></g><g class="nq-trails"></g><g class="nq-queens"><g class="nq-q" data-row="0" transform="translate(20 20)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="1" transform="translate(180 60)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="2" transform="translate(300 100)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="3" transform="translate(220 140)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="4" transform="translate(100 180)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="5" transform="translate(260 220)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="6" transform="translate(60 260)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g><g class="nq-q" data-row="7" transform="translate(140 300)"><circle r="13"/><path d="M-7 4h14l2-9-5 4-4-7-4 7-5-4z"/></g></g><rect class="nq-frame" x="0.5" y="0.5" width="319" height="319"/></svg>
+              <svg class="nq-board" viewBox="0 0 320 320" role="img" aria-label="Chessboard with eight queens placed so none attack each other"><defs><radialGradient id="nq-glow-grad"><stop class="nq-glow-stop" offset="0"/><stop class="nq-glow-stop" offset=".45" stop-opacity=".45"/><stop class="nq-glow-stop" offset="1" stop-opacity="0"/></radialGradient></defs><g><rect class="nq-a" x="0" y="0" width="40" height="40"/><rect class="nq-b" x="40" y="0" width="40" height="40"/><rect class="nq-a" x="80" y="0" width="40" height="40"/><rect class="nq-b" x="120" y="0" width="40" height="40"/><rect class="nq-a" x="160" y="0" width="40" height="40"/><rect class="nq-b" x="200" y="0" width="40" height="40"/><rect class="nq-a" x="240" y="0" width="40" height="40"/><rect class="nq-b" x="280" y="0" width="40" height="40"/><rect class="nq-b" x="0" y="40" width="40" height="40"/><rect class="nq-a" x="40" y="40" width="40" height="40"/><rect class="nq-b" x="80" y="40" width="40" height="40"/><rect class="nq-a" x="120" y="40" width="40" height="40"/><rect class="nq-b" x="160" y="40" width="40" height="40"/><rect class="nq-a" x="200" y="40" width="40" height="40"/><rect class="nq-b" x="240" y="40" width="40" height="40"/><rect class="nq-a" x="280" y="40" width="40" height="40"/><rect class="nq-a" x="0" y="80" width="40" height="40"/><rect class="nq-b" x="40" y="80" width="40" height="40"/><rect class="nq-a" x="80" y="80" width="40" height="40"/><rect class="nq-b" x="120" y="80" width="40" height="40"/><rect class="nq-a" x="160" y="80" width="40" height="40"/><rect class="nq-b" x="200" y="80" width="40" height="40"/><rect class="nq-a" x="240" y="80" width="40" height="40"/><rect class="nq-b" x="280" y="80" width="40" height="40"/><rect class="nq-b" x="0" y="120" width="40" height="40"/><rect class="nq-a" x="40" y="120" width="40" height="40"/><rect class="nq-b" x="80" y="120" width="40" height="40"/><rect class="nq-a" x="120" y="120" width="40" height="40"/><rect class="nq-b" x="160" y="120" width="40" height="40"/><rect class="nq-a" x="200" y="120" width="40" height="40"/><rect class="nq-b" x="240" y="120" width="40" height="40"/><rect class="nq-a" x="280" y="120" width="40" height="40"/><rect class="nq-a" x="0" y="160" width="40" height="40"/><rect class="nq-b" x="40" y="160" width="40" height="40"/><rect class="nq-a" x="80" y="160" width="40" height="40"/><rect class="nq-b" x="120" y="160" width="40" height="40"/><rect class="nq-a" x="160" y="160" width="40" height="40"/><rect class="nq-b" x="200" y="160" width="40" height="40"/><rect class="nq-a" x="240" y="160" width="40" height="40"/><rect class="nq-b" x="280" y="160" width="40" height="40"/><rect class="nq-b" x="0" y="200" width="40" height="40"/><rect class="nq-a" x="40" y="200" width="40" height="40"/><rect class="nq-b" x="80" y="200" width="40" height="40"/><rect class="nq-a" x="120" y="200" width="40" height="40"/><rect class="nq-b" x="160" y="200" width="40" height="40"/><rect class="nq-a" x="200" y="200" width="40" height="40"/><rect class="nq-b" x="240" y="200" width="40" height="40"/><rect class="nq-a" x="280" y="200" width="40" height="40"/><rect class="nq-a" x="0" y="240" width="40" height="40"/><rect class="nq-b" x="40" y="240" width="40" height="40"/><rect class="nq-a" x="80" y="240" width="40" height="40"/><rect class="nq-b" x="120" y="240" width="40" height="40"/><rect class="nq-a" x="160" y="240" width="40" height="40"/><rect class="nq-b" x="200" y="240" width="40" height="40"/><rect class="nq-a" x="240" y="240" width="40" height="40"/><rect class="nq-b" x="280" y="240" width="40" height="40"/><rect class="nq-b" x="0" y="280" width="40" height="40"/><rect class="nq-a" x="40" y="280" width="40" height="40"/><rect class="nq-b" x="80" y="280" width="40" height="40"/><rect class="nq-a" x="120" y="280" width="40" height="40"/><rect class="nq-b" x="160" y="280" width="40" height="40"/><rect class="nq-a" x="200" y="280" width="40" height="40"/><rect class="nq-b" x="240" y="280" width="40" height="40"/><rect class="nq-a" x="280" y="280" width="40" height="40"/></g><g class="nq-trails"></g><g class="nq-queens"><g class="nq-q" data-row="0" transform="translate(20 20)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="1" transform="translate(180 60)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="2" transform="translate(300 100)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="3" transform="translate(220 140)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="4" transform="translate(100 180)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="5" transform="translate(260 220)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="6" transform="translate(60 260)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g><g class="nq-q" data-row="7" transform="translate(140 300)"><circle class="nq-glow" r="17"/><path class="nq-body" d="M-9 13.6 L9 13.6 Q10 13.6 10 12.4 L10 11.2 Q10 9.8 8.4 9.6 L6 9.4 C4 6.6 3 4.2 3.2 2 C3.5 -0.5 6 -2.5 8.6 -4 L11 -11.4 L6.4 -6.6 L5.4 -12.8 L2 -7.2 L0 -13.8 L-2 -7.2 L-5.4 -12.8 L-6.4 -6.6 L-11 -11.4 L-8.6 -4 C-6 -2.5 -3.5 -0.5 -3.2 2 C-3 4.2 -4 6.6 -6 9.4 L-8.4 9.6 Q-10 9.8 -10 11.2 L-10 12.4 Q-10 13.6 -9 13.6 Z"/><path class="nq-detail" d="M-8.4 -3.9 Q0 -1.6 8.4 -3.9 M-6.1 9.4 L6.1 9.4 M-4.3 6.2 L4.3 6.2"/><circle class="nq-ball" cx="-11" cy="-12.7" r="1.6"/><circle class="nq-ball" cx="-5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="0" cy="-15.3" r="1.7"/><circle class="nq-ball" cx="5.4" cy="-14.2" r="1.6"/><circle class="nq-ball" cx="11" cy="-12.7" r="1.6"/></g></g><rect class="nq-frame" x="0.5" y="0.5" width="319" height="319"/></svg>
               <figcaption id="nq-cap">Illustration of one valid solution</figcaption>
             </figure>
           <div class="project__body">
               <p class="project__meta"><span class="label">University</span><span>Supervised by Prof. Raja Hashim Ali</span></p>
               <h4 class="project__title" id="p-nqueens">N-Queens: Algorithm Benchmark</h4>
-              <p class="project__desc">A Python benchmark of four search algorithms on the <span class="nowrap">N-Queens</span> problem.</p>
               <div class="project__contrib">
-                <p class="contrib__label">My contribution</p>
-                <p>Built the benchmark and plotted the results.</p>
+                <p class="contrib__label">What it does</p>
+                <p>N-Queens is a classic puzzle: place N queens on an N×N chessboard so that none can capture another. This project compares four ways of solving it (depth-first search, hill climbing, simulated annealing and a genetic algorithm) on boards from 10×10 up to 500×500, measuring speed, memory use and solution quality.</p>
+                <p class="contrib__part"><span class="contrib__part-label">My part:</span> Built the benchmark and plotted the results.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li><li>Algorithms</li><li>matplotlib</li>
@@ -478,12 +458,11 @@
                    alt="Screenshot of the top of the Shiv Enterprises website: the logo, the name M/S Shiv Enterprises and the headline Dyeing chemicals you can count on">
             </div>
             <div class="project__body">
-              <p class="project__meta"><span class="label label--personal">Personal</span><span>Website for a real business</span></p>
+              <p class="project__meta"><span class="label label--personal">Personal</span><span class="badge-solo">Individual project</span><span>Website for a real business</span></p>
               <h4 class="project__title" id="p-shiv">Shiv Enterprises website</h4>
-              <p class="project__desc">A website for a real dye-chemical trading business in Panipat, India, so customers can find the company and its products.</p>
               <div class="project__contrib">
-                <p class="contrib__label">My contribution</p>
-                <p>Designed and built the site and handed it over to the business.</p>
+                <p class="contrib__label">What it does</p>
+                <p>A website for a real dye-chemical trading business in Panipat, India, so customers can find it and contact it by call or WhatsApp, with a map. I designed and built it, hosted it on Netlify, and handed it over.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Web design</li><li>Netlify</li>
@@ -577,7 +556,7 @@
 
           <ul class="contact__links">
             <li>
-              <a class="contact-link contact-link--primary" href="mailto:akshitrohilla.in@gmail.com">
+              <a class="contact-link contact-link--primary" href="mailto:rohillaakshit.in@gmail.com">
                 <span class="contact-link__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
                 <span class="contact-link__text">
                   <span class="contact-link__label">Email me</span>

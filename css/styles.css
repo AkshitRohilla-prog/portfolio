@@ -653,13 +653,31 @@ button { font: inherit; color: inherit; }
 .nq-b { fill: var(--surface-2); }
 :root[data-theme="light"] .nq-b { fill: #E9E4F6; }
 .nq-frame { fill: none; stroke: var(--border-strong); stroke-width: 1; }
-.nq-q circle { fill: var(--accent-fill); }
-.nq-q path { fill: var(--on-accent); }
-/* soft glow on the queens, a little brighter when the card is hovered */
-.nq-queens { filter: drop-shadow(0 0 4px rgba(0, 229, 255, .55)); transition: filter var(--t-med) var(--ease); }
-.project:hover .nq-queens, .project:focus-within .nq-queens { filter: drop-shadow(0 0 7px rgba(0, 229, 255, .8)); }
-:root[data-theme="light"] .nq-queens { filter: drop-shadow(0 0 3px rgba(0, 150, 175, .45)); }
-:root[data-theme="light"] .project:hover .nq-queens { filter: drop-shadow(0 0 5px rgba(0, 150, 175, .6)); }
+/* Chess queen pieces: cyan with a dark outline (deeper teal in light mode, so they stand out on the pale board) */
+.nq-body, .nq-ball { fill: var(--accent-fill); stroke: #050505; stroke-width: .75; stroke-linejoin: round; }
+.nq-ball { stroke-width: .6; }
+.nq-detail { fill: none; stroke: #050505; stroke-width: .75; stroke-linecap: round; }
+:root[data-theme="light"] .nq-body, :root[data-theme="light"] .nq-ball { fill: #00A3BA; stroke: #04343B; }
+:root[data-theme="light"] .nq-detail { stroke: #04343B; }
+/* Glow layer behind each queen: only its opacity breathes, slowly up and down (~3 s), staggered per row */
+.nq-glow-stop { stop-color: rgb(0, 229, 255); }
+:root[data-theme="light"] .nq-glow-stop { stop-color: rgb(0, 119, 138); }
+.nq-glow { fill: url(#nq-glow-grad); opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .nq-glow { animation: nq-breathe 3s ease-in-out infinite; }
+  .nq-q[data-row="1"] .nq-glow { animation-delay: -.375s; }
+  .nq-q[data-row="2"] .nq-glow { animation-delay: -.75s; }
+  .nq-q[data-row="3"] .nq-glow { animation-delay: -1.125s; }
+  .nq-q[data-row="4"] .nq-glow { animation-delay: -1.5s; }
+  .nq-q[data-row="5"] .nq-glow { animation-delay: -1.875s; }
+  .nq-q[data-row="6"] .nq-glow { animation-delay: -2.25s; }
+  .nq-q[data-row="7"] .nq-glow { animation-delay: -2.625s; }
+  .nq-board.is-offscreen .nq-glow { animation-play-state: paused; }
+}
+@keyframes nq-breathe {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .85; }
+}
 /* short-lived trail drawn along a queen's row while it glides, then faded out */
 .nq-trail {
   stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .75;
@@ -735,7 +753,7 @@ button { font: inherit; color: inherit; }
 .label--personal { border-color: rgba(var(--glow-rgb), .9); color: var(--text); background: rgba(var(--glow-rgb), .25); }
 .project__title { font-size: var(--fs-lg); }
 .project__desc { color: var(--muted); max-width: 65ch; }
-/* "My contribution": cyan rail + tinted panel so it is the first thing the eye finds */
+/* "What it does" box: cyan rail + tinted panel so it is the first thing the eye finds */
 .project__contrib {
   position: relative;
   padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px);
@@ -748,7 +766,19 @@ button { font: inherit; color: inherit; }
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
   background: var(--accent);
 }
-.project__contrib p:last-child { font-size: 1rem; color: var(--text); font-weight: 500; }
+.project__contrib p:not(.contrib__label):not(.contrib__part) { font-size: 1rem; color: var(--text); font-weight: 500; }
+/* "My part" line for team or supervised projects, under "What it does" */
+.project__contrib p.contrib__part {
+  margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed rgba(var(--accent-rgb), .3);
+  font-size: .95rem; font-weight: 400; color: var(--muted);
+}
+.contrib__part-label { color: var(--text); font-weight: 600; }
+/* "Individual project" badge, shown next to the University / Personal label */
+.badge-solo {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .25rem .6rem; border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong); color: var(--text); background: var(--surface-2);
+}
 .project__contrib .contrib__label { display: flex; align-items: center; gap: .45rem; }
 .project__contrib .contrib__label::before {
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
@@ -780,38 +810,6 @@ button { font: inherit; color: inherit; }
 .more__body { display: grid; gap: var(--sp-3); padding-top: var(--sp-2); color: var(--muted); font-size: .98rem; max-width: 65ch; }
 .more__body strong { color: var(--text); font-weight: 600; }
 
-/* Road Issues results: small table, best model highlighted */
-.results { display: grid; gap: var(--sp-2); }
-.results__frame { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
-.results__table {
-  width: 100%; border-collapse: collapse;
-  font-size: .92rem; font-variant-numeric: tabular-nums;
-}
-.results__caption {
-  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent-text);
-}
-.results__table th, .results__table td { padding: .55rem .8rem; text-align: left; border-top: 1px solid var(--border); }
-.results__table thead th {
-  border-top: 0; background: var(--bg); white-space: nowrap;
-  font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-}
-.results__table td { text-align: right; color: var(--text); white-space: nowrap; }
-.results__table thead th:not(:first-child) { text-align: right; }
-.results__table tbody th { font-weight: 500; color: var(--text); }
-.results__table tr.is-best { background: rgba(var(--accent-rgb), .07); }
-.results__table tr.is-best td { color: var(--accent-text); font-weight: 600; }
-.results__best {
-  display: inline-block; margin-left: .4rem; vertical-align: middle;
-  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
-  padding: .12rem .45rem; border-radius: var(--r-pill);
-  color: var(--accent-text); border: 1px solid rgba(var(--accent-rgb), .45);
-}
-.results__note { font-size: var(--fs-sm); color: var(--muted); max-width: 65ch; }
-@media (max-width: 480px) {
-  .results__table { font-size: .84rem; }
-  .results__table th, .results__table td { padding: .5rem .55rem; }
-}
 .method { display: grid; gap: .45rem; padding-left: 1.1rem; list-style: disc; }
 .method li::marker { color: var(--accent); }
 

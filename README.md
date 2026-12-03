@@ -60,18 +60,17 @@ On Vercel, missing files in that folder are routed to `assets/screenshots/missin
 ### Project card layout
 Every card follows the same order:
 1. image (optional)
-2. label and context
+2. label (University / Personal), plus an **Individual project** badge (`.badge-solo`) for solo work
 3. title
-4. one-sentence description
-5. **My contribution**
-6. tags
-7. **Technical detail**: expandable, for anything longer
-8. buttons: **Live demo** (`pbtn pbtn--demo`) and **GitHub** (`pbtn pbtn--code`). The Shiv Enterprises card says **Visit site**, because it is a real business website
+4. **What it does** box: a plain-language explanation. Team or supervised projects add a **My part** line (`.contrib__part`).
+5. tags
+6. **Technical detail**: expandable, for anything longer
+7. buttons: **View live demo** (`pbtn pbtn--demo`) and **View on GitHub** (`pbtn pbtn--code`). The Shiv Enterprises card says **Visit site**.
 
-Keep the visible text short and put extra detail inside the `<details>` block.
+Keep the visible text short and put extra detail inside the `<details>` block. No accuracy or F1 figures and no results tables on the site.
 
 ### N-Queens diagram
-The N-Queens card shows an inline SVG board with glowing queens, captioned "Illustration of valid solutions". The script in `js/main.js` (search for "N-Queens board") moves the queens between four verified 8-queens solutions. Each one has exactly one queen per row, so a queen only glides sideways along its own row, leaves a short cyan trail and the trail fades when it lands. Every resting position is a valid solution.
+The N-Queens card shows an inline SVG board, captioned "Illustration of one valid solution". Each queen is a hand-drawn SVG chess-queen silhouette (`.nq-body`, `.nq-detail`, `.nq-ball`), with a glow layer behind it (`.nq-glow`). Only the glow's opacity breathes, in a 3 s cycle staggered per row. The glow is static with reduced motion and pauses while the board is off-screen. The script in `js/main.js` (search for "N-Queens board") moves the queens between four verified 8-queens solutions. Each one has exactly one queen per row, so a queen only glides sideways along its own row, leaves a short cyan trail and the trail fades when it lands. Every resting position is a valid solution.
 
 - **Desktop:** plays while the card is hovered or has keyboard focus, and stops when you leave.
 - **Phones:** two changes when the board scrolls into view (finished within 5 seconds), and tapping the board shows the next arrangement.
@@ -79,15 +78,8 @@ The N-Queens card shows an inline SVG board with glowing queens, captioned "Illu
 
 To change the arrangements, edit `SOLUTIONS` in the script. Each entry lists the column (0 to 7) of the queen in rows 1 to 8, and must be a valid solution. If `assets/screenshots/n-queens.webp` is added, that real image replaces the diagram automatically.
 
-### Road Issues results
-The results table on the Road Issues card uses only figures from the saved outputs of `Codes/machine-learning (1).ipynb` in the road-issues-detection-ml-project repo:
-- **Accuracy and macro F1:** cell 52, "Model Comparison Table".
-- **Test-split sizes:** cells 16 and 17. The test split is 633 images: 503 pothole, 102 damaged road, 28 mixed.
-
-Accuracy is shown as a percentage (0.9889 → 98.89%) and macro F1 exactly as printed. Never round up or add figures that aren't in the repo.
-
 ### Edit project text
-All text is in `index.html`. Each project is one `<article class="card project …">`. Edit the description, the "My contribution" box, the `<details>` "Technical detail" block, the tags and the buttons in place. Rules worth keeping: no accuracy numbers, no project counts, no invented details.
+All text is in `index.html`. Each project is one `<article class="card project …">`. Edit the "What it does" box (and "My part" where present), the `<details>` "Technical detail" block, the tags and the buttons in place. Rules worth keeping: no accuracy numbers, no project counts, no invented details.
 
 ### Edit skills
 Each skill has two parts in the Skills section of `index.html`, joined by the same key:
@@ -104,7 +96,7 @@ Each skill has two parts in the Skills section of `index.html`, joined by the sa
 
 - **Legend:** the three labels are explained in the `.skills-legend` list above the chips.
 - **Every note must be unique.** No two chips share the same wording.
-- **`chip__src`** is the source label: `Project`, `Coursework`, `Self-study`, or a combination. Leave it out entirely if you don't want a label (Windows and VS Code have none). The chip then keeps even padding.
+- **`chip__src`** is the source label: `Project`, `Coursework`, `Self-study`, or a combination. Every chip currently has a label; a chip without one still keeps even padding.
 - **Notes:** each chip's note is the matching `<li data-note-for="…">` in that group's `skill-notes` list. Without JavaScript the full list is shown. With JavaScript the list is hidden, and selecting a chip shows its note in `skill-group__note`. Keep notes to a few words.
 - **Group summary:** the text in `skill-group__note` is shown before anything is selected.
 - Don't repeat the "Currently learning" line in the notes.

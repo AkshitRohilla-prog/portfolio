@@ -226,7 +226,7 @@
         if (!entries[0].isIntersecting) return;
         netIO.disconnect();
         var s = document.createElement('script');
-        s.src = 'js/hero3d.js?v=20261129'; // bump together with the ?v= in index.html
+        s.src = 'js/hero3d.js?v=20261203'; // bump together with the ?v= in index.html
         s.async = true;
         s.onload = function () {
           if (window.HeroNet) window.HeroNet.init(netHost, hero);
@@ -242,6 +242,15 @@
     if (document.readyState === 'complete') whenIdle();
     else window.addEventListener('load', whenIdle, { once: true });
   }
+
+  /* ---------- N-Queens glow: pause the breathing animation while the board is off-screen ---------- */
+  (function () {
+    var b = document.querySelector('.nq-board');
+    if (!b || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      b.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+    }).observe(b);
+  })();
 
   /* ---------- N-Queens board: queens glide between verified valid solutions ----------
      One queen per row, so each queen only slides sideways along its own row and leaves a short
