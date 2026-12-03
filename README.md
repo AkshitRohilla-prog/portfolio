@@ -67,7 +67,9 @@ Every card follows the same order:
 6. **Technical detail**: expandable, for anything longer
 7. buttons: **View live demo** (`pbtn pbtn--demo`) and **View on GitHub** (`pbtn pbtn--code`). The Shiv Enterprises card says **Visit site**.
 
-Keep the visible text short and put extra detail inside the `<details>` block. No accuracy or F1 figures and no results tables on the site.
+Keep the visible text short and put extra detail inside the `<details>` block.
+
+**Road Issues results row** (`.stats`, on that card only, not in the hero, meta tags or social image): EfficientNetV2-S, 98.89% accuracy and 0.9689 macro F1 on 633 held-out test images. The figures come from `Codes/road_damage_classification.ipynb` in road-issues-detection-ml-project (cell 52; test size in cell 16) and that repo's README. Never round up or add figures that aren't there.
 
 ### N-Queens diagram
 The N-Queens card shows an inline SVG board, captioned "Illustration of one valid solution". Each queen is a hand-drawn SVG chess-queen silhouette (`.nq-body`, `.nq-detail`, `.nq-ball`), with a glow layer behind it (`.nq-glow`). Only the glow's opacity breathes, in a 3 s cycle staggered per row. The glow is static with reduced motion and pauses while the board is off-screen. The script in `js/main.js` (search for "N-Queens board") moves the queens between four verified 8-queens solutions. Each one has exactly one queen per row, so a queen only glides sideways along its own row, leaves a short cyan trail and the trail fades when it lands. Every resting position is a valid solution.
@@ -100,12 +102,13 @@ Each skill has two parts in the Skills section of `index.html`, joined by the sa
 - **Notes:** each chip's note is the matching `<li data-note-for="…">` in that group's `skill-notes` list. Without JavaScript the full list is shown. With JavaScript the list is hidden, and selecting a chip shows its note in `skill-group__note`. Keep notes to a few words.
 - **Group summary:** the text in `skill-group__note` is shown before anything is selected.
 - Don't repeat the "Currently learning" line in the notes.
+- **"See:" links:** a note can end with `<span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span>`. Clicking it scrolls to that card (ids `project-road`, `project-neighborly`, `project-portal`, `project-nqueens`, `project-shiv`) and highlights it briefly. Only add a link where the note already names that project. Coursework and Self-study skills get no link.
 
 ### Edit the journey
 The Journey section has four groups (`.jgroup`):
 - **Education:** the degree card with modules and languages.
 - **University projects** and **Personal projects:** plain `<li>` items in a `.jlist`.
-- **Currently learning:** one short line.
+- **Currently learning:** small topic cards inside the commented `CURRENTLY LEARNING` block. Each `<li class="learn">` has a status ("Practising" or "Studying"), a title and a one-line description. Edit or add topics there.
 
 Only March 2025 and the degree dates are real dates. Keep project items undated, and don't repeat the Skills section here.
 

@@ -98,23 +98,40 @@
     var pinned = null;
 
     // Notes live in the HTML list .skill-notes (readable without JavaScript); one is shown at a time here.
+    // The note is copied with its "See: <project>" links. It is only re-drawn when the chip changes,
+    // so a keyboard user can tab from a selected chip into its link without the link disappearing.
+    var current = '';
     function noteFor(chip) {
       var key = chip && chip.getAttribute('data-skill');
-      var item = key && group.querySelector('.skill-notes [data-note-for="' + key + '"]');
-      return item ? item.textContent.replace(/\s+/g, ' ').trim() : '';
+      return key && group.querySelector('.skill-notes [data-note-for="' + key + '"]');
     }
     function show(chip) {
-      var text = noteFor(chip);
-      note.textContent = text || fallback;
-      note.classList.toggle('is-specific', !!text);
+      var item = noteFor(chip);
+      var key = item ? item.getAttribute('data-note-for') : '';
+      if (key === current) return;
+      current = key;
+      if (item) {
+        note.innerHTML = '';
+        Array.prototype.forEach.call(item.childNodes, function (n) { note.appendChild(n.cloneNode(true)); });
+      } else {
+        note.textContent = fallback;
+      }
+      note.classList.toggle('is-specific', !!item);
+      note.classList.remove('is-changing');
+      void note.offsetWidth; // restart the short fade-in
+      note.classList.add('is-changing');
     }
     function restore() { show(pinned); }
 
     chips.forEach(function (chip) {
       chip.addEventListener('mouseenter', function () { show(chip); });
       chip.addEventListener('mouseleave', restore);
-      chip.addEventListener('focus', function () { show(chip); });
-      chip.addEventListener('blur', function () { setTimeout(restore, 0); });
+      // Keyboard focus previews a note only while no chip is selected, so the selected chip's
+      // note (and its "See:" links) stays in place while you tab towards it.
+      chip.addEventListener('focus', function () { if (!pinned) show(chip); });
+      chip.addEventListener('blur', function () {
+        setTimeout(function () { if (!note.contains(document.activeElement)) restore(); }, 0);
+      });
       chip.addEventListener('click', function () {
         var on = pinned !== chip;
         chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
@@ -123,6 +140,19 @@
         show(pinned || (on ? chip : null));
       });
     });
+  });
+
+  /* ---------- "See: <project>" links in skill notes: scroll to the card and highlight it briefly ---------- */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[data-see]');
+    if (!link) return;
+    var card = document.querySelector(link.getAttribute('href'));
+    if (!card) return;
+    clearTimeout(card._flashTimer);
+    card.classList.remove('is-flash');
+    void card.offsetWidth;
+    card.classList.add('is-flash');
+    card._flashTimer = setTimeout(function () { card.classList.remove('is-flash'); }, 2200);
   });
 
   /* ---------- Optional screenshots for cards without an image ----------
@@ -226,7 +256,7 @@
         if (!entries[0].isIntersecting) return;
         netIO.disconnect();
         var s = document.createElement('script');
-        s.src = 'js/hero3d.js?v=20261203'; // bump together with the ?v= in index.html
+        s.src = 'js/hero3d.js?v=20261204'; // bump together with the ?v= in index.html
         s.async = true;
         s.onload = function () {
           if (window.HeroNet) window.HeroNet.init(netHost, hero);

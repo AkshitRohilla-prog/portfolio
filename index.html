@@ -44,11 +44,11 @@
   <link rel="preload" href="assets/fonts/sora-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/photo-cutout-560.webp 560w, assets/photo-cutout.webp 838w" imagesizes="(max-width: 480px) 56vw, (max-width: 900px) 52vw, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=20261203">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js?v=20261203" defer></script>
+  <script src="js/main.js?v=20261204" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -203,12 +203,12 @@
             <p class="skill-group__note" aria-live="polite">Python and Flask, HTML and CSS: projects. C and C++: coursework.</p>
             <!-- Where each skill was used: shown as a list without JavaScript, and one at a time when a chip is selected. -->
             <ul class="skill-notes" role="list">
-              <li data-note-for="python"><span class="skill-notes__name">Python:</span> Road Issues Detection and the N-Queens benchmark.</li>
-              <li data-note-for="flask"><span class="skill-notes__name">Flask:</span> Framework behind the Student Community Portal.</li>
+              <li data-note-for="python"><span class="skill-notes__name">Python:</span> Road Issues Detection and the N-Queens benchmark. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a>, <a href="#project-nqueens" data-see>N-Queens</a></span></li>
+              <li data-note-for="flask"><span class="skill-notes__name">Flask:</span> Framework behind the Student Community Portal. <span class="skill-see">See: <a href="#project-portal" data-see>Student Community Portal</a></span></li>
               <li data-note-for="c"><span class="skill-notes__name">C:</span> Learned in university modules.</li>
               <li data-note-for="cpp"><span class="skill-notes__name">C++:</span> Covered in university coursework.</li>
-              <li data-note-for="html"><span class="skill-notes__name">HTML:</span> Page structure for the Student Community Portal frontend.</li>
-              <li data-note-for="css"><span class="skill-notes__name">CSS:</span> Styling for the Student Community Portal frontend.</li>
+              <li data-note-for="html"><span class="skill-notes__name">HTML:</span> Page structure for the Student Community Portal frontend. <span class="skill-see">See: <a href="#project-portal" data-see>Student Community Portal</a></span></li>
+              <li data-note-for="css"><span class="skill-notes__name">CSS:</span> Styling for the Student Community Portal frontend. <span class="skill-see">See: <a href="#project-portal" data-see>Student Community Portal</a></span></li>
             </ul>
           </article>
 
@@ -224,11 +224,11 @@
             <p class="skill-group__note" aria-live="polite">All used in Road Issues Detection.</p>
             <!-- Where each skill was used: shown as a list without JavaScript, and one at a time when a chip is selected. -->
             <ul class="skill-notes" role="list">
-              <li data-note-for="pytorch"><span class="skill-notes__name">PyTorch:</span> Trained the Road Issues Detection models.</li>
-              <li data-note-for="cnns"><span class="skill-notes__name">CNNs:</span> Built a custom CNN for road images.</li>
-              <li data-note-for="transfer-learning"><span class="skill-notes__name">Transfer learning:</span> Fine-tuned EfficientNetV2-S and ConvNeXt-Tiny.</li>
-              <li data-note-for="model-evaluation"><span class="skill-notes__name">Model evaluation:</span> Checked model focus with Grad-CAM and SHAP.</li>
-              <li data-note-for="streamlit"><span class="skill-notes__name">Streamlit:</span> Prototype app for Road Issues Detection.</li>
+              <li data-note-for="pytorch"><span class="skill-notes__name">PyTorch:</span> Trained the Road Issues Detection models. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
+              <li data-note-for="cnns"><span class="skill-notes__name">CNNs:</span> Built a custom CNN for road images. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
+              <li data-note-for="transfer-learning"><span class="skill-notes__name">Transfer learning:</span> Fine-tuned EfficientNetV2-S and ConvNeXt-Tiny. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
+              <li data-note-for="model-evaluation"><span class="skill-notes__name">Model evaluation:</span> Checked model focus with Grad-CAM and SHAP. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
+              <li data-note-for="streamlit"><span class="skill-notes__name">Streamlit:</span> Prototype app for Road Issues Detection. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
             </ul>
           </article>
 
@@ -284,9 +284,9 @@
               <li data-note-for="windows"><span class="skill-notes__name">Windows:</span> Everyday working environment.</li>
               <li data-note-for="git-github"><span class="skill-notes__name">Git/GitHub:</span> Used for version control and publishing my projects.</li>
               <li data-note-for="vs-code"><span class="skill-notes__name">VS Code:</span> Everyday code editor.</li>
-              <li data-note-for="jira"><span class="skill-notes__name">Jira:</span> Sprint tracking in the Student Community Portal.</li>
-              <li data-note-for="kaggle"><span class="skill-notes__name">Kaggle:</span> Used for machine learning work.</li>
-              <li data-note-for="latex-overleaf"><span class="skill-notes__name">LaTeX/Overleaf:</span> Wrote the Road Issues Detection report.</li>
+              <li data-note-for="jira"><span class="skill-notes__name">Jira:</span> Sprint tracking in the Student Community Portal. <span class="skill-see">See: <a href="#project-portal" data-see>Student Community Portal</a></span></li>
+              <li data-note-for="kaggle"><span class="skill-notes__name">Kaggle:</span> Used for machine learning work. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
+              <li data-note-for="latex-overleaf"><span class="skill-notes__name">LaTeX/Overleaf:</span> Wrote the Road Issues Detection report. <span class="skill-see">See: <a href="#project-road" data-see>Road Issues Detection</a></span></li>
             </ul>
           </article>
         </div>
@@ -315,7 +315,7 @@
         <div class="project-grid">
 
           <!-- Road Issues Detection -->
-          <article class="card project project--wide reveal" aria-labelledby="p-road">
+          <article class="card project project--wide reveal" id="project-road" aria-labelledby="p-road">
             <div class="project__media">
               <img src="assets/screenshots/road-issues.webp" width="1440" height="900" loading="lazy" decoding="async"
                    alt="Screenshot of the Road Issues Detection Streamlit app: the upload panel and the three recognised damage classes">
@@ -326,6 +326,17 @@
               <div class="project__contrib">
                 <p class="contrib__label">What it does</p>
                 <p>Looks at a photo of a road and says what kind of damage it shows: a pothole, general road damage, or a mix of issues. The idea is to help road inspections. I trained and compared three image-recognition models, including one I built myself, and checked which parts of the photo each model relied on. A small web app lets anyone upload a photo and try it.</p>
+              </div>
+              <!-- Verified against road-issues-detection-ml-project: Codes/road_damage_classification.ipynb
+                   (cell 52 "Model Comparison Table": EfficientNetV2-S accuracy 0.9889, macro F1 0.9689;
+                   cell 16 "Test shape: (633, 3)") and the repo README results table. -->
+              <div class="stats">
+                <dl class="stats__row">
+                  <div class="stats__item"><dt>Model</dt><dd>EfficientNetV2&#8209;S</dd></div>
+                  <div class="stats__item"><dt>Accuracy</dt><dd>98.89%</dd></div>
+                  <div class="stats__item"><dt>Macro F1</dt><dd>0.9689</dd></div>
+                </dl>
+                <p class="stats__note">Test-set results (633 held-out images). Not a guarantee of real-world accuracy.</p>
               </div>
               <ul class="tags" aria-label="Technologies">
                 <li>Python</li><li>PyTorch</li><li>Streamlit</li><li>LaTeX</li>
@@ -356,7 +367,7 @@
           </article>
 
           <!-- Neighborly -->
-          <article class="card project project--wide project--flip reveal" aria-labelledby="p-neighborly">
+          <article class="card project project--wide project--flip reveal" id="project-neighborly" aria-labelledby="p-neighborly">
             <div class="project__media">
               <img src="assets/screenshots/neighborly.webp" width="1440" height="900" loading="lazy" decoding="async"
                    alt="Screenshot of the Neighborly home page in guest view, with the headline Good food shouldn't go to waste">
@@ -392,7 +403,7 @@
           </article>
 
           <!-- Student Community Portal (private project: only the login page is shown) -->
-          <article class="card project project--wide reveal" aria-labelledby="p-portal">
+          <article class="card project project--wide reveal" id="project-portal" aria-labelledby="p-portal">
             <div class="project__media">
               <img src="assets/screenshots/student-portal.webp" width="1400" height="875" loading="lazy" decoding="async"
                    alt="Login page of the Student Community Portal with a Welcome Back heading and a Sign In form">
@@ -420,7 +431,7 @@
           <!-- N-Queens: inline SVG board showing valid 8-queens placements. On hover (desktop) or when it
                comes into view, js/main.js glides the queens between four verified solutions.
                If assets/screenshots/n-queens.webp is added, that real image replaces the diagram. -->
-          <article class="card project project--wide reveal" aria-labelledby="p-nqueens"
+          <article class="card project project--wide reveal" id="project-nqueens" aria-labelledby="p-nqueens"
                    data-auto-shot="assets/screenshots/n-queens.webp"
                    data-auto-alt="N-Queens algorithm benchmark results">
             <figure class="project__media project__media--figure">
@@ -450,7 +461,7 @@
         <h3 class="group-title reveal">Personal projects</h3>
         <div class="project-grid project-grid--single">
           <!-- Shiv Enterprises -->
-          <article class="card project project--wide reveal" aria-labelledby="p-shiv">
+          <article class="card project project--wide reveal" id="project-shiv" aria-labelledby="p-shiv">
             <div class="project__media">
               <img src="assets/screenshots/shiv-enterprises.webp" width="1440" height="900" loading="lazy" decoding="async"
                    alt="Screenshot of the top of the Shiv Enterprises website: the logo, the name M/S Shiv Enterprises and the headline Dyeing chemicals you can count on">
@@ -538,7 +549,27 @@
           <!-- Currently learning -->
           <section class="jgroup jgroup--now reveal" aria-labelledby="jg-now">
             <h3 class="jgroup__title" id="jg-now"><span class="jgroup__dot" aria-hidden="true"></span>Currently learning</h3>
-            <p class="jnow">Practising security on OverTheWire wargames alongside my degree.</p>
+            <!-- ===== CURRENTLY LEARNING: edit topics here =====
+                 One <li class="learn"> per topic: a title, a one-line description and an honest status
+                 ("Practising" or "Studying"). No percentages. Add, remove or reorder items freely. -->
+            <ul class="learn-list">
+              <li class="learn">
+                <p class="learn__status">Practising</p>
+                <h4 class="learn__title">Linux and security on OverTheWire</h4>
+                <p class="learn__desc">Command-line wargames with introductory security exercises.</p>
+              </li>
+              <li class="learn">
+                <p class="learn__status">Studying</p>
+                <h4 class="learn__title">Networking</h4>
+                <p class="learn__desc">TCP/IP, the OSI model and IP addressing, in modules and on my own.</p>
+              </li>
+              <li class="learn">
+                <p class="learn__status">Studying</p>
+                <h4 class="learn__title">Going deeper into Python</h4>
+                <p class="learn__desc">Building on the Python I used in my projects.</p>
+              </li>
+            </ul>
+            <!-- ===== end CURRENTLY LEARNING ===== -->
           </section>
         </div>
       </div>
