@@ -2,7 +2,7 @@
 
 **[Live site](https://akshit-rohilla.vercel.app/)**
 
-A one-page personal site: plain HTML, CSS and JavaScript with no build step. Fonts and GSAP are hosted with the site, so no visitor data goes to Google Fonts or a CDN.
+A personal site (the main page plus three CV pages): plain HTML, CSS and JavaScript with no build step. Fonts and GSAP are hosted with the site, so no visitor data goes to Google Fonts or a CDN.
 
 ```
 index.html            the whole page (all text lives here)
@@ -12,8 +12,12 @@ js/main.js            theme toggle, menu, skills, parallax, scroll reveals
 js/hero3d.js          the subtle node network behind the photo (desktop only, lazy-loaded)
 js/vendor/            gsap.min.js + ScrollTrigger.min.js (GSAP 3.12.5)
 assets/               photo, fonts, favicons, og-image.png, screenshots/
-scripts/              build-time helpers only (screenshots, social image, favicons)
-vercel.json           caching + security headers, and the screenshots fallback rule, for Vercel
+cv/                   the three CV pages (generated, see "Update a CV" below)
+cv-data/              the CV text, one JSON file per CV (source for cv/, not deployed)
+css/cv.css, js/cv.js  styling for the CV pages, and the tiny script that pauses the card scenes off-screen
+assets/cv/            the two downloadable CV PDFs and the CV portrait
+scripts/              build-time helpers only (screenshots, social image, favicons, build_cv.py)
+vercel.json           clean URLs, caching + security headers, noindex for the CV, and the screenshots fallback rule
 ```
 
 ## Run it locally
@@ -118,6 +122,16 @@ The three Contact links are `.contact-link` items: "Email me" (the cyan main act
 ### Colours
 The tokens at the top of `css/styles.css` define the dark theme (`:root`, the default) and the light theme (`:root[data-theme="light"]`, used only when chosen with the toggle).
 
+## Update a CV
+The CV lives at `/cv` (choose a profile), `/cv/cybersecurity` and `/cv/software`. The homepage links there from the "My CV" section at the bottom.
+
+- **Text on the CV pages:** edit `cv-data/cybersecurity.json` or `cv-data/software.json`, then run `python3 scripts/build_cv.py`. It rewrites the three files in `cv/` (header and footer are copied from `index.html`, so run it again after changing those). Never edit `cv/*.html` by hand. The pages copy the **public** PDF word for word, in the same order. Two things are left out on purpose: the school line under Education and the portfolio link, since the contact area shows only email, LinkedIn and GitHub. Never put a phone number or address in these files.
+- **Download files:** `assets/cv/Akshit-Rohilla-Cybersecurity-CV-Full.pdf` and `assets/cv/Akshit-Rohilla-Software-Development-CV-Full.pdf` are served unchanged (they include the phone number; the button says "Includes contact details."). When you replace one, keep the file name and clear the metadata first: only Title "Akshit Rohilla – CV" and Author "Akshit Rohilla", no Creator, Producer, Subject or Keywords. Visitors get them as `Akshit-Rohilla-Cybersecurity-CV.pdf` / `Akshit-Rohilla-Software-Development-CV.pdf` (`download` attribute plus a `Content-Disposition` header in `vercel.json`).
+- **Originals:** keep the four original PDFs in `cv-source/`. That folder is in `.gitignore` and `.vercelignore`, so it is never committed or deployed. The public PDFs are only the source for the page text; never link or upload them.
+- **Hidden from search engines:** the three pages carry `<meta name="robots" content="noindex, nofollow">`; `vercel.json` sends `X-Robots-Tag: noindex, nofollow` for `/cv`, `/cv/*` and `/assets/cv/*`. They are not in a sitemap and not blocked in robots.txt (blocking would stop crawlers from seeing the noindex).
+- **Portrait:** `assets/cv/cv-portrait.webp` is the photo from the PDF.
+- **Card scenes:** inline SVG from `scripts/cv-scene-network.svg` and `scripts/cv-scene-code.svg` (CSS animation, transform and opacity only, paused off-screen, still with reduced motion).
+
 ## Regenerate screenshots and the social image
 
 One-time setup:
@@ -167,7 +181,6 @@ Every push to the main branch redeploys automatically.
 **Add new site → Import from Git**, no build command, publish directory `.`. `404.html` is used automatically. `vercel.json` is ignored; add a `_headers` file if you want the same caching rules.
 
 ## Optional additions
-- **CV download:** not on the site yet. Add a public version of the PDF (no phone number, address or date of birth) and a "Download CV" button in the hero and Contact, with `download="Akshit-Rohilla-CV.pdf"`.
 - A real screenshot at `assets/screenshots/n-queens.webp` (picked up automatically).
 
 ## Notes

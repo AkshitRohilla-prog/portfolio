@@ -1,0 +1,4 @@
+# Never deploy the original CV PDFs
+cv-source/
+scripts/
+cv-data/

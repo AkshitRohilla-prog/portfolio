@@ -1,0 +1,129 @@
+{
+  "_comment": "CV CONTENT for /cv/cybersecurity. Copied word for word from cv-source/Akshit-Rohilla-Cybersecurity-CV-Public.pdf. Edit text here, then run: python3 scripts/build_cv.py. Never add a phone number or address. Deliberately left out of the web page: the school line under Education (owner's decision) and the portfolio link 'akshit-rohilla.vercel.app' (contact area shows email, LinkedIn and GitHub only).",
+  "slug": "cybersecurity",
+  "careerTitle": "Cybersecurity & IT Networking",
+  "intro": "Software Engineering student building skills in cybersecurity, networking, Linux and Python through coursework, projects and hands-on practice.",
+  "download": {
+    "href": "/assets/cv/Akshit-Rohilla-Cybersecurity-CV-Full.pdf",
+    "filename": "Akshit-Rohilla-Cybersecurity-CV.pdf"
+  },
+  "name": "Akshit Rohilla",
+  "headline": "Software Engineering Student · Cybersecurity · IT Security · Networking",
+  "location": "Berlin, Germany",
+  "tagline": "Seeking Internship / Working Student Opportunities",
+  "contacts": [
+    { "kind": "email", "text": "rohillaakshit.in@gmail.com", "href": "mailto:rohillaakshit.in@gmail.com" },
+    { "kind": "linkedin", "text": "linkedin.com/in/akshit-rohilla-956a173b9", "href": "https://www.linkedin.com/in/akshit-rohilla-956a173b9" },
+    { "kind": "github", "text": "github.com/AkshitRohilla-prog", "href": "https://github.com/AkshitRohilla-prog" }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "title": "Summary",
+      "text": "Software Engineering student at the University of Europe for Applied Sciences, Potsdam, with a growing foundation in IT security and networking. Studies TCP/IP and the OSI model, practises Linux hands-on and programs in Python. Built a PyTorch road-damage classifier with 98.89% test accuracy and a live web app with Firebase authentication."
+    },
+    {
+      "type": "bullets",
+      "title": "Relevant Fit",
+      "items": [
+        "Networking: TCP/IP, OSI model, IPv4 and IPv6 from university coursework",
+        "Linux: hands-on command-line and file-permission practice through OverTheWire",
+        "Security: common cyberattacks and ethical hacking fundamentals from the IT Security module",
+        "Python: scripting and data work, with a methodical approach to testing and troubleshooting",
+        "Teamwork: Agile student team using Scrum and Jira for sprint planning and task tracking"
+      ]
+    },
+    {
+      "type": "projects",
+      "title": "Projects",
+      "items": [
+        {
+          "title": "Road Issues Detection",
+          "subtitle": "CNN road-damage classifier",
+          "bullets": [
+            "Trained a custom CNN, EfficientNetV2-S and ConvNeXt-Tiny in PyTorch on 4,216 images (stratified 70/15/15 split, weighted sampling)",
+            "Reached 98.89% test accuracy and macro F1 0.969 with EfficientNetV2-S (7 errors on 633 test images)",
+            "Added Grad-CAM and SHAP to verify the model focuses on damaged road areas; built a Streamlit prototype and a LaTeX report"
+          ],
+          "linksAfter": [
+            { "label": "GitHub", "text": "github.com/AkshitRohilla-prog/road-issues-detection-ml-project", "href": "https://github.com/AkshitRohilla-prog/road-issues-detection-ml-project" }
+          ]
+        },
+        {
+          "title": "Neighborly",
+          "subtitle": "neighbour food-sharing web app",
+          "linksBefore": [
+            { "label": "Live", "text": "akshitrohilla-prog.github.io/neighborly", "href": "https://akshitrohilla-prog.github.io/neighborly/" },
+            { "label": "GitHub", "text": "github.com/AkshitRohilla-prog/neighborly", "href": "https://github.com/AkshitRohilla-prog/neighborly" }
+          ],
+          "bullets": [
+            "Built with HTML, CSS and JavaScript, with Firebase Auth (verified email) and Firestore, hosted on GitHub Pages",
+            "Conducted user interviews and in-class testing with 3 testers",
+            "Added chat per claim, typed allergies, custom pickup hours and an account history from the feedback"
+          ]
+        },
+        {
+          "title": "Student Community Portal",
+          "subtitle": "Flask team project (Agile)",
+          "bullets": [
+            "Built the frontend (HTML, CSS) of a Flask-based community web portal in a student team",
+            "Used Jira for Scrum sprint tracking and task management"
+          ],
+          "linksAfter": [
+            { "label": "GitHub", "text": "private repository" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "education",
+      "title": "Education",
+      "items": [
+        {
+          "degree": "BSc Software Engineering",
+          "dates": "03/2025 – 02/2028",
+          "school": "University of Europe for Applied Sciences",
+          "place": "Potsdam, Germany",
+          "bullets": [
+            "Relevant modules: IT Security, Operating Systems, Software Quality Assurance, Software Engineering, Cloud Computing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "title": "Skills",
+      "columns": [
+        [
+          { "group": "Networking", "items": ["TCP/IP", "OSI model", "IPv4", "IPv6"] },
+          { "group": "Programming", "items": ["Python", "C", "C++", "JavaScript"] },
+          { "group": "Tools", "items": ["Git", "GitHub", "VS Code", "Jira/Scrum", "Kaggle", "LaTeX/Overleaf"] },
+          { "group": "Machine Learning & Data", "items": ["PyTorch", "CNNs", "transfer learning", "Grad-CAM", "SHAP", "Streamlit", "matplotlib"] }
+        ],
+        [
+          { "group": "Cybersecurity", "items": ["Security fundamentals", "Linux permissions", "common cyberattacks", "ethical hacking fundamentals"], "note": "practical learning: OverTheWire wargames" },
+          { "group": "Operating Systems", "items": ["Linux fundamentals", "Windows"] },
+          { "group": "Web & Backend", "items": ["HTML", "CSS", "JavaScript", "Flask", "Firebase (Auth, Firestore)", "GitHub Pages"] }
+        ]
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Availability & Practicalities",
+      "items": [
+        "Seeking internship and working-student opportunities in cybersecurity, IT security, networking and IT support",
+        "Available for full-time internships from February 2027",
+        "Based in Berlin; open to on-site, hybrid or remote work",
+        "Currently studying BSc Software Engineering (expected graduation February 2028)"
+      ]
+    },
+    {
+      "type": "languages",
+      "title": "Languages",
+      "items": [
+        { "name": "English", "level": "C2" },
+        { "name": "German", "level": "A1 (improving)" }
+      ]
+    }
+  ]
+}

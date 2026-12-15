@@ -256,7 +256,7 @@
         if (!entries[0].isIntersecting) return;
         netIO.disconnect();
         var s = document.createElement('script');
-        s.src = 'js/hero3d.js?v=20261204'; // bump together with the ?v= in index.html
+        s.src = 'js/hero3d.js?v=20261215'; // bump together with the ?v= in index.html
         s.async = true;
         s.onload = function () {
           if (window.HeroNet) window.HeroNet.init(netHost, hero);
@@ -469,7 +469,13 @@
         gsap.to(el, { opacity: 1, y: 0, duration: 0.2, overwrite: true, clearProps: 'transform,opacity' });
       }
     });
-    window.addEventListener('load', function () { window.ScrollTrigger.refresh(); });
+    window.addEventListener('load', function () {
+      window.ScrollTrigger.refresh();
+      // Setting up ScrollTrigger cancels the browser's jump to a #section link
+      // (e.g. /#contact from the CV pages), so go there once measuring is done.
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    });
   }
   reveals();
 })();

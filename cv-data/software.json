@@ -1,0 +1,129 @@
+{
+  "_comment": "CV CONTENT for /cv/software. Copied word for word from cv-source/Akshit-Rohilla-Software-Development-CV-Public.pdf. Edit text here, then run: python3 scripts/build_cv.py. Never add a phone number or address. Deliberately left out of the web page: the school line under Education (owner's decision) and the portfolio link 'akshit-rohilla.vercel.app' (contact area shows email, LinkedIn and GitHub only).",
+  "slug": "software",
+  "careerTitle": "Software & Web Development",
+  "intro": "Software Engineering student building software and web projects in Python and JavaScript through university work and personal projects.",
+  "download": {
+    "href": "/assets/cv/Akshit-Rohilla-Software-Development-CV-Full.pdf",
+    "filename": "Akshit-Rohilla-Software-Development-CV.pdf"
+  },
+  "name": "Akshit Rohilla",
+  "headline": "Software Engineering Student · Python · Web Development · Machine Learning",
+  "location": "Berlin, Germany",
+  "tagline": "Seeking Internship / Working Student Opportunities",
+  "contacts": [
+    { "kind": "email", "text": "rohillaakshit.in@gmail.com", "href": "mailto:rohillaakshit.in@gmail.com" },
+    { "kind": "linkedin", "text": "linkedin.com/in/akshit-rohilla-956a173b9", "href": "https://www.linkedin.com/in/akshit-rohilla-956a173b9" },
+    { "kind": "github", "text": "github.com/AkshitRohilla-prog", "href": "https://github.com/AkshitRohilla-prog" }
+  ],
+  "sections": [
+    {
+      "type": "text",
+      "title": "Summary",
+      "text": "Software Engineering student at the University of Europe for Applied Sciences, Potsdam, building applications in Python and JavaScript. Trained a PyTorch road-damage classifier with 98.89% test accuracy and shipped a live web app with Firebase authentication, shaped by user interviews and testing. Works in Agile student teams using Scrum and Jira."
+    },
+    {
+      "type": "bullets",
+      "title": "Relevant Fit",
+      "items": [
+        "Application development: web apps in HTML, CSS, JavaScript and Flask",
+        "Databases and backend: Firebase Authentication and Firestore integration",
+        "Python and ML: PyTorch models with evaluation, explainability and a Streamlit prototype",
+        "User testing: interviews and testing with 3 testers, then iterating on the feedback",
+        "Teamwork: Agile student team using Scrum and Jira for sprint tracking"
+      ]
+    },
+    {
+      "type": "projects",
+      "title": "Projects",
+      "items": [
+        {
+          "title": "Road Issues Detection",
+          "subtitle": "CNN road-damage classifier",
+          "bullets": [
+            "Built in Python and PyTorch: custom CNN, EfficientNetV2-S and ConvNeXt-Tiny trained on 4,216 images (stratified 70/15/15 split, weighted sampling)",
+            "Reached 98.89% test accuracy and macro F1 0.969 with EfficientNetV2-S (7 errors on 633 test images)",
+            "Added Grad-CAM and SHAP to verify the model focuses on damaged road areas; built a Streamlit prototype and a LaTeX report"
+          ],
+          "linksAfter": [
+            { "label": "GitHub", "text": "github.com/AkshitRohilla-prog/road-issues-detection-ml-project", "href": "https://github.com/AkshitRohilla-prog/road-issues-detection-ml-project" }
+          ]
+        },
+        {
+          "title": "Neighborly",
+          "subtitle": "neighbour food-sharing web app",
+          "linksBefore": [
+            { "label": "Live", "text": "akshitrohilla-prog.github.io/neighborly", "href": "https://akshitrohilla-prog.github.io/neighborly/" },
+            { "label": "GitHub", "text": "github.com/AkshitRohilla-prog/neighborly", "href": "https://github.com/AkshitRohilla-prog/neighborly" }
+          ],
+          "bullets": [
+            "Built with HTML, CSS and JavaScript, using Firebase Authentication (verified email) and Firestore; hosted on GitHub Pages",
+            "Ran user interviews and in-class testing with 3 testers",
+            "Improved the app from feedback: chat per claim, typed allergies, custom pickup hours, account history"
+          ]
+        },
+        {
+          "title": "Student Community Portal",
+          "subtitle": "Flask team project (Agile)",
+          "bullets": [
+            "Developed the frontend (HTML, CSS) of a Flask-based community web portal in a student team",
+            "Used Jira and Scrum for sprint tracking and task management"
+          ],
+          "linksAfter": [
+            { "label": "GitHub", "text": "private repository" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "education",
+      "title": "Education",
+      "items": [
+        {
+          "degree": "BSc Software Engineering",
+          "dates": "03/2025 – 02/2028",
+          "school": "University of Europe for Applied Sciences",
+          "place": "Potsdam, Germany",
+          "bullets": [
+            "Relevant modules: Software Engineering, Software Quality Assurance, Machine Learning, Operating Systems, Cloud Computing, IT Security"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "title": "Skills",
+      "columns": [
+        [
+          { "group": "Programming", "items": ["Python", "C", "C++", "JavaScript"] },
+          { "group": "Databases & Backend", "items": ["Firebase Authentication", "Firestore"] },
+          { "group": "Explainability & Data", "items": ["Grad-CAM", "SHAP", "Matplotlib"] },
+          { "group": "Operating Systems", "items": ["Linux", "Windows"] }
+        ],
+        [
+          { "group": "Web Development", "items": ["HTML", "CSS", "Flask"] },
+          { "group": "Machine Learning", "items": ["PyTorch", "CNNs", "transfer learning", "EfficientNetV2-S"] },
+          { "group": "Tools", "items": ["Git", "GitHub", "Streamlit", "VS Code", "Jira", "Scrum", "Kaggle", "LaTeX/Overleaf"] }
+        ]
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Availability & Practicalities",
+      "items": [
+        "Seeking internship and working-student opportunities in software engineering, Python and web development",
+        "Available for full-time internships from February 2027",
+        "Based in Berlin; open to on-site, hybrid or remote work",
+        "Currently studying BSc Software Engineering (expected graduation February 2028)"
+      ]
+    },
+    {
+      "type": "languages",
+      "title": "Languages",
+      "items": [
+        { "name": "English", "level": "C2" },
+        { "name": "German", "level": "A1 (improving)" }
+      ]
+    }
+  ]
+}

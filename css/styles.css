@@ -1065,6 +1065,14 @@ button { font: inherit; color: inherit; }
   .contact-link__value { overflow-wrap: normal; }
 }
 
+/* My CV (bottom of the homepage) */
+.mycv { padding-top: 0; }
+.mycv__panel {
+  display: grid; justify-items: start; gap: var(--sp-4);
+  padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-lg);
+  border: 1px solid var(--border); background: var(--surface);
+}
+.mycv__lead { color: var(--muted); font-size: var(--fs-md); max-width: 50ch; }
 .footer { border-top: 1px solid var(--border); padding-block: var(--sp-5); color: var(--muted); font-size: var(--fs-sm); }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
 .footer__top { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
