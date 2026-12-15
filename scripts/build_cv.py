@@ -213,18 +213,19 @@ def select_page():
           <div class="cvcard__body">
             <h2 class="cvcard__title">{esc(title)}</h2>
             <p class="cvcard__text">{esc(text)}</p>
-            <a class="cvcard__btn" href="/cv/{slug}">Explore<span class="sr-only">: {esc(title)} CV</span>{ICONS["arrow"]}</a>
+            <a class="cvcard__btn" href="/cv/{slug}" aria-label="View CV: {esc(title)}">View CV{ICONS["arrow"]}</a>
           </div>
         </article>"""
 
     body = f"""    <div class="container">
       <p class="cvback"><a class="cvback__link" href="/">{ICONS["back"]}<span>Back to portfolio</span></a></p>
       <header class="cvselect__head">
-        <h1 class="cvselect__title">Choose Your Professional Profile</h1>
+        <h1 class="cvselect__title">Two Areas of Focus</h1>
+        <p class="cvhero__intro">Explore my academic background, technical skills and projects across two areas of focus.</p>
       </header>
       <div class="cvcards">
 {card("cybersecurity", "Cybersecurity & IT Networking", "Explore my background in Cybersecurity, IT Networking, Linux and Python.", scene_net)}
-{card("software", "Software & Web Development", "Explore my background in Software Engineering, Programming and Web Development.", scene_code)}
+{card("software", "Software & Web Development", "Explore my background in programming, software engineering, web development and technical projects.", scene_code)}
       </div>
     </div>
 """
