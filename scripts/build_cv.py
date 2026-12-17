@@ -229,7 +229,7 @@ def select_page():
       </div>
     </div>
 """
-    return page("Choose a CV · Akshit Rohilla", "Two CVs for Akshit Rohilla: Cybersecurity & IT Networking, and Software & Web Development.",
+    return page("Choose a CV · Akshit Rohilla", "Akshit Rohilla's CV across two areas of focus: Cybersecurity & IT Networking, and Software & Web Development.",
                 body, f'\n  <script src="/js/cv.js?v={VERSION}" defer></script>')
 
 
